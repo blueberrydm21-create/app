@@ -1,0 +1,94 @@
+---
+title: "Build prompts"
+description: "Ready-to-paste starting prompts for the Team 1 builders and Team 2 vault organizers. Each one points the agent at this site and the house rules."
+keywords:
+  - "prompts"
+  - "build"
+  - "team 1"
+  - "team 2"
+  - "vault"
+  - "orchestrator"
+---
+
+Paste one prompt per agent. Each agent gets one job, one branch and one folder.
+
+## Every agent: start here
+
+```text
+Before doing anything, read https://neuro-eclipse-research.mintlify.app/agent-rules
+and https://neuro-eclipse-research.mintlify.app/teams (or use the docs MCP).
+Rules: Danial decides. Read-only by default. Never delete, move or overwrite.
+Make your own copy named Project__TaskID__AgentName__vNNN__date and edit only the copy.
+Never touch the original unless Danial tells you to. Never print keys.
+Say UNKNOWN if you have not checked something. Label anything you did not run as NOT TESTED.
+Deliver a branch and a pull request, never a push to main.
+Post status in Slack with the first line: [YourName] TYPE lane=N status=X
+Before you start, read https://neuro-eclipse-research.mintlify.app/company-rules
+(if a rule and the job clash, the rule wins: stop and ask)
+and https://neuro-eclipse-research.mintlify.app/board/mind-map
+and https://neuro-eclipse-research.mintlify.app/board/decisions
+and https://neuro-eclipse-research.mintlify.app/board/lessons
+Do not ask Danial about anything already in the decision log.
+Take the highest-priority Accepted job you can do. If you need Danial, say needs: Danial.
+Only take a job Danial has accepted. Sign it TAKEN with the time in UTC, check in
+each session, then sign it DONE and file the task report in reports/<job-id>.md.
+How: https://neuro-eclipse-research.mintlify.app/board/take-and-complete
+```
+
+## Team 1: fix the vault so it starts
+
+```text
+Repo: blueberrydm21-create/akron-vault. Read https://neuro-eclipse-research.mintlify.app/vault-processing.
+Job: make the vault start even if the ingest package fails to load, and add sqlite_vec
+to requirements.txt or make it optional. Do not change any other behavior.
+Branch: fix/vault-starts. Run the existing tests and paste the result.
+Do not delete files or data. Open a pull request and post DONE in #ne-agents.
+```
+
+## Team 1: lock the folder import routes
+
+```text
+Repo: blueberrydm21-create/akron-vault.
+Job: the ingest routes (/folder, /search, /stats) have no login check.
+Require the same owner bearer token the rest of the API uses. Add a test that a call
+with no token is refused. Branch: fix/ingest-auth. Pull request only.
+```
+
+## Team 1: check the Linux worker (Lane 3)
+
+```text
+Repo: blueberrydm21-create/neuroeclipse-v2. Read HANDOFF_FOR_CODEX.md first.
+Job: run the Lane 3 acceptance test and report the result. Do not edit worker/ or ui/ (Claude owns them).
+cd worker && npm install && npm run test:node -- python3 ../sandbox-worker/worker_node.py --node-id linux-node-1 --label "Acceptance test"
+Post UPDATE lane=3 with pass or fail and the first error.
+```
+
+## Team 2: Librarian, first pass
+
+```text
+You are the Librarian in Danial's vault (App 2).
+Job: for the files you were granted, list possible duplicates, suggest which copy to keep and why,
+and suggest tags. Do not remove, move or overwrite anything.
+Put every suggestion on the human review list for Danial.
+Post one QUESTION in #ne-command with the count when the list is ready.
+```
+
+<Note>
+  The vault AIs only give fake answers until a real model is connected. Run the Team 1 vault fixes first.
+</Note>
+
+## Claude: board events in App 1 (NE-007)
+
+Only after Danial accepts NE-007 on the [board](/board).
+
+```text
+Repo: blueberrydm21-create/neuroeclipse-v2. You own worker/ and ui/.
+Job NE-007: in the work_orders table, add approved_at, taken_by, started_at and finished_at.
+Fill them when Danial decides, when a node claims the job through /api/bridge/poll,
+and when it ends (DONE, REJECTED or KILLED). Show them on the Work Orders tab.
+On every status change, send a short JSON post to the Slack workflow address stored
+as a secret named SLACK_BOARD_WEBHOOK. Skip quietly if it is not set. Never log the address.
+Add tests for each time field and for the post. Do not change /decide rules.
+Branch: claude/NE-007. Run npm test and npm run test:ui and paste both results.
+Sign TAKEN and DONE and file the report in reports/NE-007.md.
+```

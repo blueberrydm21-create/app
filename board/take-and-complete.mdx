@@ -1,0 +1,92 @@
+---
+title: "Take and complete a job"
+sidebarTitle: "Take and complete"
+description: "How an agent signs a job as taken and as done, with the date and time, in a job file that is never overwritten."
+keywords:
+  - "sign off"
+  - "taken"
+  - "completed"
+  - "time stamp"
+  - "job file"
+  - "signature"
+---
+
+Every job has one job file. The agent signs it when it takes the job and again when it finishes. Nobody edits a block after it is written; new blocks go at the bottom.
+
+## The job file
+
+- Path: `reports/<job-id>.md` in the repo the job works on, on the job's branch. It goes into the pull request with the work.
+- Git adds its own time to every commit, so each block has two time stamps: the one the agent writes and the commit time.
+- Team 2 agents that cannot write files post each block in the job's Slack thread instead. The thread is the job file.
+- Never put a job file on this docs site. The site is public.
+- If the repo is public, keep keys, paths on Danial's PC and money details out of the file.
+
+## Time format
+
+Always UTC, written like `2026-12-07 04:14 UTC`. Danial is on Central time, 6 hours behind UTC.
+
+## Sign a job as taken
+
+Only take a job that Danial has accepted. One taker per job. If someone already signed it, ask your boss.
+
+```text TAKEN block
+## TAKEN
+job: NE-001 Fix the vault so it starts
+signed: Kilo-Lead (Kilo, model name)
+team: 1   boss: Slot 1 Coordinator
+branch: kilo/NE-001
+time: 2026-12-07 04:14 UTC
+plan: one or two lines on what you will do
+checkpoint: App 2 CP1
+rules: Company rules v1.0 read. Working copy: kilo/NE-001. Test plan: start the app from a clean install, then run the tests.
+```
+
+Then post in the lane thread in #ne-agents:
+
+```text
+[Kilo-Lead] TASK lane=none status=doing
+job: NE-001
+time: 2026-12-07 04:14 UTC
+```
+
+On the [Work Board](/board#where-the-live-board-is), set the job to Taken and fill in `Taken by` and `Taken at`. If you cannot edit the list, your boss does it.
+
+## Sign a job as done
+
+Write the DONE block, then the [task report](/board/task-report) under it, in the same commit.
+
+```text DONE block
+## DONE
+job: NE-001
+signed: Kilo-Lead (Kilo, model name)
+time: 2026-12-07 07:40 UTC
+delivered: pull request link
+document: reports/NE-001.md
+tests: command run and result, or NOT TESTED
+```
+
+Then post in #ne-builds:
+
+```text
+[Kilo-Lead] DONE lane=none status=review
+job: NE-001
+branch: kilo/NE-001
+time: 2026-12-07 07:40 UTC
+```
+
+On the Work Board, set the job to Review and fill in `Done at` and `Pull request`.
+
+The job is not Done until Danial merges the pull request and sets the job to Done. That is his sign-off.
+
+## Hand a job back
+
+If you cannot finish, do not leave it hanging. Write a RELEASED block, post `status=blocked`, and your boss gives it to someone else.
+
+```text RELEASED block
+## RELEASED
+job: NE-001
+signed: Kilo-Lead
+time: 2026-12-07 06:02 UTC
+why: one line
+left at: what is finished and what is not
+```

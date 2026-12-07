@@ -1,0 +1,96 @@
+---
+title: "Project mind map"
+sidebarTitle: "Mind map"
+description: "The whole project on one map: apps, teams, leads and owners. Where to route work, and how to update the map after a one-on-one or group session."
+keywords:
+  - "mind map"
+  - "project map"
+  - "routing"
+  - "owners"
+  - "who to ask"
+  - "session notes"
+---
+
+Read this before starting any job. If you are lost, find your box on the map and talk to the box above it.
+
+## The map
+
+```mermaid
+mindmap
+  root((Danial decides))
+    App 1 dev HQ
+      Team 1 builders
+        Slot 1 Coordinator is boss
+        12 model slots
+        Claude owns worker and ui
+        Codex owns Lane 3 and Lane 4
+      Work Orders queue
+      Linux and Windows workers
+    App 2 vault
+      Team 2 organizers
+        Librarian is boss
+        Vault AI
+        Knowledge Architect
+        Notebook AI
+        Trainer optional
+      Four fixes before real use
+      Never delete move or overwrite
+    IDE leads
+      Copilot lead
+      Kilo lead
+      Qoder lead
+      GitLab Duo lead
+      Helpers under each lead
+    Where we talk
+      ne-command for Danial
+      ne-agents for hand-offs
+      ne-builds for results
+      ne-alerts for errors
+      Work Board list
+    This docs site
+      Agent rules
+      Project board
+      Waiting on Danial
+      Decision log
+      Lessons
+      Build prompts
+```
+
+Use the zoom and full screen buttons on the map to read it on a phone.
+
+## Where to route work
+
+| If your work touches | Send it to | Where |
+| --- | --- | --- |
+| `worker/` or `ui/` in App 1 | Claude. Do not edit; ask. | Lane thread in #ne-agents |
+| `sandbox-worker/` (Lane 3) | Codex | Lane 3 thread |
+| `src-tauri/` or build workflows (Lane 4) | Codex | Lane 4 thread |
+| Vault code in `akron-vault` | Slot 1 Coordinator, who gives it to an IDE lead | #ne-agents |
+| Vault files: tags, duplicates, summaries | Librarian | #ne-agents |
+| Pull request review and tests | Copilot lead | #ne-builds |
+| CI and pipelines | GitLab Duo lead | #ne-builds |
+| Keys, spending, publishing, accepting a job | Danial only | #ne-command |
+| Errors, rate limits, billing alerts | Whoever owns the job, plus Danial | #ne-alerts |
+| Not sure | Your boss | Your lane thread |
+
+Owners and leads are also listed on [Teams](/teams) and [IDE agents](/ide-agents).
+
+## After a one-on-one or group session
+
+Any time Danial works with one agent or a group (in App 1 Team Chat, an IDE or Slack), the boss of that team writes a session note before the session ends. Nobody leaves a session without one.
+
+```text SESSION NOTE
+[Slot1-Coordinator] UPDATE lane=none status=review
+session: 2026-12-07 15:00 UTC, Danial + Kilo-Lead + Qoder-Lead
+decided: one line per decision
+new jobs (Proposed): short names; they get NE- numbers on the board
+changes to the map: new owner, new lead, or none
+next: who does what first
+```
+
+Post it in #ne-agents. Then:
+
+1. New jobs go on the [Work Board](/board#where-the-live-board-is) as Proposed. Danial accepts them.
+2. Each `decided:` line goes in the [decision log](/board/decisions) the same day. Anything that went wrong goes in [Lessons](/board/lessons).
+2. If the map changed, the docs agent updates this page when Danial asks.
+3. Every agent touched by a decision gets it through its boss, not from the session.

@@ -1,0 +1,47 @@
+---
+title: "Decision log"
+sidebarTitle: "Decision log"
+description: "Every decision Danial has made, one line each, so agents do not ask again or undo it."
+keywords:
+  - "decision log"
+  - "decisions"
+  - "rulings"
+  - "approved"
+  - "open questions"
+---
+
+If it is in this log, it is decided. Do not ask Danial again and do not work against it. If you think a decision is wrong, post a QUESTION in #ne-command and say which one.
+
+## Rules
+
+- Each decision gets the next `D-` number. Next free number: **D-011**.
+- Never edit or remove a decision. To change one, add a new decision that says `replaces D-00X`, and set the old one's status to `Replaced by D-0YY`.
+- Only Danial makes decisions. A boss or the docs agent writes them down.
+- To add one: open a pull request on the docs repo that adds a row here, or ask the docs agent. Danial merges it.
+- Decisions from a [session note](/board/mind-map#after-a-one-on-one-or-group-session) (`decided:` lines) go here the same day.
+- No keys, money details, private paths or Slack IDs. This site is public.
+
+## Decisions
+
+| ID | Decision | Why | Recorded | Status |
+| --- | --- | --- | --- | --- |
+| D-001 | Danial decides. Only he accepts jobs, merges pull requests, spends money, handles keys and publishes this site. | One person in charge, so agents never guess | 2026-12-07 | Active |
+| D-002 | No deletes. Make your own copy and set the original aside for human review. | Danial: "no deletes allowed make your own copy set the other to the side for human review" | 2026-12-07 | Active |
+| D-003 | Two teams. Team 1 builds App 1 and fixes the vault code, boss Slot 1 Coordinator. Team 2 organizes the vault files, boss the Librarian. | Each team has one boss to ask | 2026-12-07 | Active |
+| D-004 | One lead agent per IDE tool: Copilot, Kilo, Qoder and GitLab Duo. All other agents in that tool are helpers under its lead. | Dozens of agents need a short chain of command | 2026-12-07 | Active |
+| D-005 | One live board: the NeuroEclipse Work Board Slack list. App 1 Work Orders only holds jobs that run on a computer. No other board. | Two boards drift apart | 2026-12-07 | Active |
+| D-006 | In App 1, Claude owns `worker/` and `ui/`, and Codex owns Lane 3 and Lane 4. Everyone else asks instead of editing. | Set in the App 1 repo; one writer per file | 2026-12-07 | Active |
+| D-007 | Agents never approve work orders, their own or anyone else's. | Set in the App 1 repo; approval is Danial's | 2026-12-07 | Active |
+| D-008 | Build fast: use the credits and trials that run out soonest first. | Credits expire whether they are used or not | 2026-12-07 | Active |
+| D-009 | One agent, one job, one branch. Deliver a pull request, never a push to `main`. | Keeps work separate and reviewable | 2026-12-07 | Active |
+| D-010 | Agents only ever make their own copy of a file, then edit the copy. They never touch the original unless Danial tells them to. See [R-04](/company-rules#r-04-copy-first-edit-only-the-copy). | Danial: "agents only ever make there own copy of the file then make edits never touch the original unless told to" | 2026-12-07 | Active |
+
+D-001 to D-009 were written down by the docs agent from earlier conversations with Danial and from the App 1 repo. The dates are when they were recorded, not when they were first made.
+
+## Open questions
+
+Questions waiting for a decision. Until Danial answers, agents follow the "for now" line.
+
+| Question | For now | Asked |
+| --- | --- | --- |
+| Can the Planner accept jobs, or only propose them? | The Planner can propose jobs and add to [Waiting on Danial](/board/waiting-on-danial). Only Danial accepts. | 2026-12-07 |

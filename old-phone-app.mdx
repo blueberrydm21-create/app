@@ -1,0 +1,80 @@
+---
+title: "Old phone app (NeuroEclipseLabs)"
+sidebarTitle: "Old phone app"
+description: "The older NeuroEclipseLabs phone app (Capacitor + Vite) in the neuroeclipse repo. Not App 1. Where it lives, the 13 rooms, and what not to touch."
+keywords:
+  - "phone app"
+  - "capacitor"
+  - "android"
+  - "rooms"
+  - "neuroeclipselabs"
+  - "old app 1"
+---
+
+<Warning>
+  This is **not** App 1. It used to be called App 1. App 1 is now the [NeuroEclipse v2 dev HQ](/app-1).
+</Warning>
+
+|  |  |
+| --- | --- |
+| Repo | `blueberrydm21-create/neuroeclipse` |
+| App name | NeuroEclipseLabs (`com.neuroeclipselabs.app`) |
+| Stack | Vite 7, Capacitor 8 (Android), three.js |
+| Code on Danial's PC | `C:\Users\blueb\NeN` |
+| Web build output | `dist/` |
+
+## The 13 rooms
+
+The room list is fixed in `src/js/ne-room-registry.mjs`: HQ plus exactly 12 chambers. Each room has a 3D model at `/assets/3d/neuroeclipse-v01/<id>.glb`.
+
+| Wing | Rooms |
+| --- | --- |
+| HQ | `hq` |
+| Agents | `summoning`, `potion`, `skills` |
+| Workshop | `codex`, `tools`, `plugins` |
+| Missions | `crystal`, `council`, `spellbook` |
+| Vault | `grimoire`, `cauldron`, `gateway` |
+
+The wing grouping comes from the mind map in Notion. The code only lists the IDs.
+
+## Run it
+
+<Warning>
+  NOT TESTED. These are the standard commands for this setup. Ask Danial before running them on his PC.
+</Warning>
+
+```powershell
+npm install
+npm start          # dev server (Vite)
+npm run build      # builds into dist/
+npx cap sync android
+```
+
+Tests live in `tests/` and run with Node's built-in runner:
+
+```powershell
+node --test tests/
+```
+
+## Things that look wrong but are known
+
+- `README.md` is the default Capacitor template text.
+- `AGENTS.md` talks about Next.js, and the repo has Next.js files (`app/`, `next.config.ts`), but `package.json` has no Next.js. The phone app is the Vite + Capacitor part in `src/`.
+- `src/js/ne-room-registry.mjs` still calls itself "App 1" in its header comment. That is the old name.
+- `dist-room-lab-*` folders are old 3D room lab builds.
+- The Witch spring physics handoff passed its own 11 tests only. The animated character and Android are not tested.
+
+## Redesign status
+
+A compact, assistant-first redesign was proposed on Nov 20. It is **not approved**. Until Danial approves it:
+
+- Do not merge, rename or delete rooms.
+- Do not change the 12 + HQ room list.
+- Inventory and planning work is fine.
+
+## Do not touch
+
+- Folders of moved files, or junctions, on Danial's PC.
+- Backups and original files. Make your own copy, edit only the copy and deliver a branch or PR. Never touch the original unless Danial tells you to.
+
+Follow the [Agent rules](/agent-rules) for everything else.

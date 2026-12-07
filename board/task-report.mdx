@@ -1,0 +1,82 @@
+---
+title: "Agent task report"
+sidebarTitle: "Task report"
+description: "The report every agent files when a job ends: what was done, tests, time taken, problems and next steps."
+keywords:
+  - "task report"
+  - "agent report"
+  - "job report"
+  - "summary"
+  - "time taken"
+---
+
+File a report every time a job ends: done, handed back or stopped. It goes under the DONE or RELEASED block in `reports/<job-id>.md`.
+
+## Report template
+
+```markdown REPORT block
+## REPORT
+job: NE-001 Fix the vault so it starts
+signed: Kilo-Lead (Kilo, model name)
+taken: 2026-12-07 04:14 UTC
+finished: 2026-12-07 07:40 UTC
+time taken: 3 h 26 min
+result: done | handed back | stopped
+
+### What I did
+- One line per change.
+
+### Files changed
+- path/to/file (new | changed)
+
+### Tests
+- Command: the exact command
+- Result: pass or fail, with the first error
+- Anything not run: NOT TESTED
+
+### Checkpoint and benchmarks
+- Checkpoint: App 2 CP1
+- Benchmarks met: list them
+- Benchmarks not met: list them
+
+### Rules check
+- Files removed, moved or overwritten: none
+- Keys in code, logs or chat: none
+- Pushed to main: no
+
+### Problems and UNKNOWN
+- Anything you did not check, marked UNKNOWN.
+
+### Next
+- What should happen next, and who should do it.
+- Anything that needs Danial, marked needs: Danial.
+
+### Lesson
+- What went wrong and the rule that would stop it, or none.
+
+### Helpers used
+- Names of the helper agents, or none.
+```
+
+## Rules
+
+- Write it before posting DONE. A job without a report stays in Review.
+- Use real numbers. If you do not know one, write UNKNOWN.
+- Never paste keys, tokens or passwords, even partly.
+- Keep it under one screen. Long logs go in the pull request, not the report.
+
+## Weekly summary for Danial
+
+Each team boss reads its team's reports once a week and posts one message in #ne-command:
+
+```text
+[Slot1-Coordinator] UPDATE lane=none status=review
+week: 2026-12-07 to 2026-12-13
+done: NE-001, NE-003
+blocked: NE-002 (needs Danial to approve the token change)
+average time taken: 4 h
+checkpoints passed: App 2 CP1
+top problem: one line
+```
+
+The Librarian sends the same summary for Team 2.

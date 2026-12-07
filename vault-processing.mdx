@@ -1,0 +1,58 @@
+---
+title: "Vault processing (no deletes)"
+sidebarTitle: "Vault processing"
+description: "How files go into App 2 (the vault) and get organized and downsized without ever deleting anything. Copies only, originals set aside for human review."
+keywords:
+  - "vault"
+  - "app 2"
+  - "no deletes"
+  - "upload"
+  - "duplicates"
+  - "human review"
+  - "downsize"
+---
+
+<Warning>
+  Company rule: **no deletes, ever.** Make your own copy. Set the original to the side for human review. Danial decides what happens to it.
+</Warning>
+
+## The flow
+
+<Steps>
+  <Step title="Upload">
+    Danial (or an approved connector) uploads a file to the vault. The vault stores it as a locked original version with a SHA-256 fingerprint.
+  </Step>
+  <Step title="Check it arrived whole">
+    Verify the fingerprint before any AI touches it. If it does not match, stop and tell Danial.
+  </Step>
+  <Step title="Make a working copy">
+    AIs only work on a copy. Name it `Project__TaskID__AgentName__vNNN__date`, for example `Vault__T014__Librarian__v001__2026-12-06`.
+  </Step>
+  <Step title="Organize the copy">
+    The Librarian tags and classifies. The Knowledge Architect links related files. Vault AI and Notebook AI summarize and cite.
+  </Step>
+  <Step title="Flag, never remove">
+    Possible duplicates and junk go on a **human review** list with the reason and the matching file. Nothing is removed or moved.
+  </Step>
+  <Step title="Danial reviews">
+    Danial approves, rejects or asks for changes. Only he decides what is downsized.
+  </Step>
+</Steps>
+
+## What "downsize" means here
+
+- Flag duplicates and near-duplicates (the vault's duplicate check).
+- Suggest which copy to keep and why.
+- Group loose files into notebooks and tags.
+- Write short summaries so big files do not need to be opened.
+
+It never means deleting, moving or overwriting. Old versions stay.
+
+## Fix these before real use
+
+1. The app fails to start if the new folder import part fails to load. Fix or turn off that import first.
+2. `sqlite_vec` is used but not listed in `requirements.txt`.
+3. The folder import routes have no login check.
+4. Only the fake `local-simulation` AI is connected. A real model has to be added before the AIs are useful.
+
+Each fix is a branch and a pull request. Mark anything not run as NOT TESTED. See [App 2](/akron-vault) for start steps.

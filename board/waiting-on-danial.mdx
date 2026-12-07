@@ -1,0 +1,63 @@
+---
+title: "Waiting on Danial"
+sidebarTitle: "Waiting on Danial"
+description: "Everything that needs Danial before work can move: jobs to accept, pull requests to merge, set-aside files to review, questions and setup only he can do."
+keywords:
+  - "waiting on Danial"
+  - "approvals"
+  - "inbox"
+  - "review queue"
+  - "blocked"
+  - "human review"
+---
+
+Nothing moves without Danial's yes. This page keeps everything that needs him in one list, so agents are never stuck waiting without anyone knowing.
+
+## What goes on the list
+
+| Type | What Danial does | Comes from |
+| --- | --- | --- |
+| Accept | Says yes or no to a Proposed job, and sets its priority and due date | New jobs on the [board](/board) |
+| Merge | Reviews and merges a pull request. This moves the job to Done. | Jobs in Review |
+| Set-aside files | Looks at files an agent flagged instead of removing them, and decides what happens to them | Flagged files ([R-05](/company-rules#r-05-set-aside-dont-remove)) and the vault review list |
+| Rule change | Approves, changes or rejects a suggested rule | [Company rules](/company-rules#how-the-rules-change) |
+| Question | Answers a question no boss can answer | QUESTION posts with `needs: Danial` |
+| Setup | Does something only he can do: keys, payments, deploys, Slack settings, publishing this site | Agents and the docs agent |
+
+## How to add something
+
+Post in #ne-command:
+
+```text
+[Kilo-Lead] QUESTION lane=none status=review
+job: NE-001
+needs: Danial
+ask: one line, answerable with yes, no or a choice
+```
+
+The team boss then sets `Waiting on` to Danial on the job in the Slack Work Board. Agents who cannot edit the list leave it to the boss.
+
+While you wait, take another Accepted job or post a check-in with `status=blocked`. Do not sit idle without saying so.
+
+## Danial's daily routine
+
+1. Open the **Waiting on Danial** view of the Slack Work Board (set up in [Make the Slack board update itself](/board#make-the-slack-board-update-itself)).
+2. Go top to bottom: High first.
+3. Answer each one: yes, no, or later with a date.
+4. When an answer is a decision others should know, it goes in the [decision log](/board/decisions).
+5. Clear `Waiting on` when done. The job's owner picks it up again.
+
+## Waiting on Danial now
+
+Snapshot by the docs agent on 2026-12-07. The Slack view has the live list.
+
+| # | Type | What | Why it matters |
+| --- | --- | --- | --- |
+| 1 | Publish | Say "publish" for this docs site | Agents only see the board, rules and prompts after the site is published |
+| 2 | Accept | Accept or reject NE-001 to NE-008 on the [board](/board#snapshot-of-the-board), and set due dates | No agent can start until a job is Accepted. NE-001, NE-003 and NE-006 have nothing in their way. |
+| 3 | Setup | Add the new columns, the Waiting on Danial view and workflows 1 and 2 to the Slack Work Board | Makes the board update itself |
+| 4 | Question | Can the Planner accept jobs, or only propose them? | Until answered, only Danial accepts. See [open questions](/board/decisions#open-questions). |
+| 5 | Setup | Deploy the App 1 hub (`worker\Deploy-Hub.ps1`) | App 1 checkpoint CP1 |
+| 6 | Setup | Give App 1 the Slack bot token it needs, stored as a secret | Until then, Danial passes Slack messages by hand |
+| 7 | Setup | Invite the docs bot to #ne-command, #ne-agents, #ne-builds and #ne-alerts | Lets the docs agent read updates and keep these pages current |
+| 8 | Rule change | Approve [Company rules](/company-rules) v1.0, or say what to change | Agents follow it as soon as the site is published |

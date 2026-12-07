@@ -1,0 +1,72 @@
+---
+title: "Teams and how they talk"
+sidebarTitle: "Teams"
+description: "Danial's two AI teams: Team 1 builds App 1 and the infrastructure, Team 2 organizes files in the App 2 vault. Who is boss, where they talk, and the message format."
+keywords:
+  - "teams"
+  - "team 1"
+  - "team 2"
+  - "orchestrator"
+  - "slack"
+  - "message format"
+  - "credits"
+---
+
+## The two teams
+
+| | Team 1: Builders | Team 2: Vault organizers |
+| --- | --- | --- |
+| Works on | [App 1](/app-1) and new infrastructure | [App 2](/akron-vault), Danial's vault |
+| Members | The 12 App 1 slots, plus Claude and Codex | 4 or 5 AIs: Librarian, Vault AI, Knowledge Architect, Notebook AI, optional Trainer |
+| Boss | Slot 1 (Coordinator) | Librarian |
+| Output | Branches and pull requests | Tags, summaries, duplicate flags, review lists |
+| Never | Push to `main` or approve its own work | Delete, move or overwrite a file, or touch an original unless Danial says so |
+
+Only the two bosses talk to Danial. Everyone else talks to their boss.
+
+## Where they talk
+
+| Place | Use it for |
+| --- | --- |
+| This docs site (MCP) | Shared facts. Read it before starting. Address: `https://neuro-eclipse-research.mintlify.app/mcp` |
+| App 1 work orders | The one job queue. Danial approves each job. |
+| Slack #ne-agents | Agent to agent talk, one thread per lane |
+| Slack #ne-builds | Finished builds and pull request links |
+| Slack #ne-command | Questions and approvals for Danial |
+| Slack #ne-alerts | Errors and blocked work |
+
+## Message format
+
+The first line of every Slack post:
+
+```text
+[Sender] TYPE lane=N status=X
+```
+
+- `TYPE`: TASK, UPDATE, QUESTION, DONE or BLOCKED
+- `lane`: 1 to 5, or `none`
+- `status`: todo, doing, review, done or blocked
+- Optional next lines: `job:`, `time:`, `branch:`, `files:`, `needs:`
+- Never post keys, tokens or passwords.
+
+Example:
+
+```text
+[Librarian] QUESTION lane=none status=review
+needs: Danial to approve 14 possible duplicates in the review list
+```
+
+## How the teams help each other
+
+- Team 1 fixes the vault code (the four blockers on [Vault processing](/vault-processing)) as normal work orders.
+- Team 2 tells Team 1 what is missing through a QUESTION in #ne-agents.
+- One writer per file. If a file is owned by someone else, ask in the lane thread.
+
+## Speed without breaking things
+
+- Run 5 to 10 agents at a time. More than that has crashed the PC and hit model limits.
+- App 1 shares 40 model calls per minute across all slots.
+- Spend expiring credits first: give the biggest jobs to the tools whose trials or credits end soonest.
+- Read-only by default. Spending, setup, publishing and live changes are proposals only.
+
+Full rules: [Agent rules](/agent-rules). Ready-to-paste prompts: [Build prompts](/build-prompts). Agents inside Copilot, Visual Studio, Kilo, Qoder and GitLab Duo: [IDE agents](/ide-agents). Jobs, check-ins and reports: [Project board](/board).
