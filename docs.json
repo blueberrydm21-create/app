@@ -16,6 +16,16 @@
           "index",
           "quickstart"
         ]
+      },
+      {
+        "group": "Agent hub",
+        "pages": [
+          "agent-hub/agent-rules",
+          "agent-hub/repo-map",
+          "agent-hub/app-1",
+          "agent-hub/agent-roster",
+          "agent-hub/build-prompts"
+        ]
       }
     ],
     "global": {

@@ -1,0 +1,55 @@
+---
+title: "App 1"
+description: "Purpose, functions, status and open decisions for NeuroEclipse App 1, the immersive headquarters with an in-room assistant."
+---
+
+App 1 is an immersive, magical 2.5D headquarters with a Summoning Circle and an in-room assistant. It runs on Android in portrait mode. Read [Agent rules](/agent-hub/agent-rules) before you touch it.
+
+<Warning>
+The sources use the name "App 1" for more than one thing. This page describes App 1 from the App 1 Functional Mind Map. Danial still needs to confirm how it relates to the DeepSeek Command HQ and to Workplace V1. Ask before you build anything that depends on the name.
+</Warning>
+
+## Status
+
+- **Priority major rework.** Danial's direction (20 November 2026): App 1 is too bloated. Redesign it to fit a usable assistant.
+- The existing code is a Vite and Capacitor app. Earlier tests passed, but real phone interactions and live agent connections are not verified.
+- The compact layout below is a proposal. It is not approved and has not been built.
+
+## Purpose
+
+Give Danial one place to see and direct his AI team, with the assistant as the main focus. Keep every existing capability, but not necessarily twelve separate full-screen rooms.
+
+## Functions
+
+- **Home / assistant stage:** the assistant has permanent, usable space. Conversation, task entry and one current action. The assistant can expand, go compact or hide.
+- **Workbench:** one hub for tools, workflows, plugin and skill operations, opened as light panels instead of decorative rooms.
+- **Library / activity:** saved templates, reports, status, history and references. Links to App 2 for documents instead of copying them.
+- **Settings / connections:** assistant connection status, permissions, a single and a master disconnect, reduced motion and accessibility.
+- **Subscription connections** (added 1 December 2026): add other services through a shared provider registry with connection status and per-app permissions. No secrets in the app or the repository.
+- **Summon real agents:** summon and stop real, authorized agents only. Never show fake AI replies.
+
+## Build rules for App 1
+
+- Keep no more than three main navigation choices at first: Home, Workbench, Library.
+- Every visible button does something real or is clearly disabled with a reason. No buttons baked into images.
+- The app opens and manages local data with no AI key or service connected.
+- Animation runs in real time in code, not as video loops. Include a reduced-motion switch.
+- Touch targets are at least 44px, with screen-reader labels and working Back navigation.
+- Keep the cosmic and gothic visual identity unless Danial approves a change.
+- Never remove or merge rooms or features without Danial's review.
+
+## First job
+
+1. Inventory the existing screens and actions and build a room-to-function table.
+2. Design one compact, assistant-first portrait screen with real buttons and a working workbench panel.
+3. Capture before and after phone screenshots and run accessibility and interaction tests.
+
+Do not start remaking every room until Danial approves.
+
+## Open decisions
+
+- How App 1 relates to the DeepSeek Command HQ and Workplace V1.
+- The exact names and functions of the roughly twelve existing rooms.
+- Whether to use the four-group navigation proposal or another approach.
+- Whether optional AI features appear in the first release.
+- The exact provider list and priorities for subscription connections.
