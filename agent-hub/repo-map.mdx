@@ -5,30 +5,24 @@ description: "Which NeuroEclipse repositories and apps exist, what each is for, 
 
 Use this page to find where work lives before you start. Read [Agent rules](/agent-hub/agent-rules) first.
 
-<Note>
-Danial has not yet chosen one canonical code repository (GitHub or GitLab). Until he does, do not create a new repository, backend or database. Work only in an isolated branch or labeled copy.
-</Note>
-
 ## Repositories
 
 | Repository | What it is for | Can agents write? |
 | --- | --- | --- |
-| This docs site | The shared source of truth agents read before building: rules, repo map, app pages, roster and prompts. | No. Read it over the docs MCP. Changes arrive only as pull requests that Danial approves. |
-| App 1 code | The existing App 1 code (Vite and Capacitor, Android-ready). | Only in an isolated branch or worktree. Never change the original or its package identity. |
-| App 2 code | A local-first App 2 build (Organization and Team Chat). | Only in a separate labeled copy. The original review folder stays unchanged. |
-| Workplace V1 | The private development headquarters for the planned apps. Codex is reconciling the existing pieces into one labeled copy. | Only the assigned agent, in its labeled copy. |
+| This docs site | The shared source of truth agents read before building: rules, repo map, app pages, teams, roster and prompts. | No. Read it over the docs MCP. Changes arrive only as pull requests that Danial approves. |
+| `blueberrydm21-create/neuroeclipse-v2` | [App 1](/agent-hub/app-1): NeuroEclipse v2, the development headquarters with 12 model slots. Work in progress. | Team 1 only, in its own labeled branch. Never change the original or merge. |
+| `blueberrydm21-create/akron-vault` | [App 2](/agent-hub/akron-vault): Akron Vault, Danial's Research Vault. | Team 2 only, in its own labeled copy. No deletes. Originals are set aside for human review. |
+| `blueberrydm21-create/neuroeclipse` | The [old phone app](/agent-hub/old-phone-app) (Capacitor). Not App 1. | Read-only unless Danial assigns a task. Then only in a labeled branch. |
 
 ## Apps
 
-| App | Purpose | Page |
+| App | Purpose | Team |
 | --- | --- | --- |
-| App 1 | Immersive 2.5D headquarters with an in-room assistant. Priority rework toward a compact, assistant-first design. | [App 1](/agent-hub/app-1) |
-| App 2 | Organizer and tracker for documents, plus shared AI messaging and handoffs. | Not written yet |
-| Apps 3 to 9 | Worker system, shared brain, security, multichannel chat, dedicated assistant and others. Apps 3 and 9 still need an audit. | Not written yet |
+| [App 1](/agent-hub/app-1) | NeuroEclipse v2 development headquarters | Team 1 builders |
+| [App 2](/agent-hub/akron-vault) | Akron Vault, the Research Vault | Team 2 vault organizers |
+| [Old phone app](/agent-hub/old-phone-app) | The original Capacitor phone app | None assigned |
 
-## Suggested layout for new work
-
-When Danial approves one repository, the proposed folders for new work are `apps/`, `modules/`, `services/dispatcher`, `workers/runtime`, `adapters/`, `contracts` and `tests/fixtures`. This is a suggestion for new work only. It is not permission to change an existing repository.
+Do not create a new repository, backend or database. Ask your team boss first.
 
 ## Never write to
 

@@ -23,7 +23,12 @@
           "agent-hub/agent-rules",
           "agent-hub/repo-map",
           "agent-hub/app-1",
+          "agent-hub/akron-vault",
+          "agent-hub/old-phone-app",
+          "agent-hub/teams",
+          "agent-hub/vault-processing",
           "agent-hub/agent-roster",
+          "agent-hub/ide-agents",
           "agent-hub/build-prompts"
         ]
       }

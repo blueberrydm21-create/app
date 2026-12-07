@@ -1,0 +1,31 @@
+---
+title: "IDE agents"
+description: "The IDE tools Danial's coding agents run in, rough agent counts, and the one-lead-per-tool setup with a shared AGENTS.md."
+---
+
+Many of Danial's coding agents run inside IDE tools. Each tool has one lead agent. All other agents in that tool are helpers.
+
+## Tools
+
+| Tool | Agents (about) |
+| --- | --- |
+| Visual Studio | 33 |
+| GitHub Copilot | 88 |
+| Kilo | Not confirmed yet |
+| Qoder | Not confirmed yet |
+| IntelliJ | Not confirmed yet |
+| GitLab Duo | Not confirmed yet |
+
+## Setup
+
+- **One lead per tool.** The lead is the agent that takes tasks for that tool.
+- **Helpers.** Every other agent in the tool is a helper and reports to its lead.
+- **Shared `AGENTS.md`.** All tools share one `AGENTS.md` file, so every agent follows the same instructions.
+
+Every IDE agent follows Agent rules: read-only by default, never delete or move files, never spend, and work in your own labeled branch.
+
+## Open decisions
+
+- Which team each IDE tool's lead reports to, and through which boss.
+- Where the shared `AGENTS.md` lives.
+- The agent counts for Kilo, Qoder, IntelliJ and GitLab Duo.

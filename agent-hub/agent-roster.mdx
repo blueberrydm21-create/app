@@ -1,6 +1,6 @@
 ---
 title: "Agent roster"
-description: "Each NeuroEclipse AI agent, its role and what it may do on the build team."
+description: "Each NeuroEclipse AI agent, its team, its role and what it may do."
 ---
 
 Every agent follows [Agent rules](/agent-hub/agent-rules). A role on this page is a work allocation. It is not proof that an agent is connected, and it grants no account access, device permission or spending.
@@ -8,35 +8,40 @@ Every agent follows [Agent rules](/agent-hub/agent-rules). A role on this page i
 ## Leadership
 
 - **Danial** is the owner and final authority. He approves every sensitive action.
-- **No AI coordinator is fixed right now.** The 3 December 2026 owner decision removed DeepSeek and Minke from the active squad and the default execution path. Their adapters stay preserved as history. Do not route work through them.
+- **Team bosses** are the only agents who talk to Danial. App 1 slot 1 leads Team 1. The Librarian leads Team 2. See [Teams](/agent-hub/teams).
 - **Autopilot** is Danial's lead orchestrator for this hub. It writes the rules, guidance and prompts on this site as proposals Danial approves.
+- DeepSeek and Minke are out of the active squad and the default execution path (owner decision, 3 December 2026). Do not route work through them.
 
-## Agents
+## Team 1: builders
 
 | Agent | Role | May do |
 | --- | --- | --- |
-| Claude / Claude Code | Chief architect. Integration design, security review and independent fact-checking. Freezes the shared contract. | Review and design. Write code only in an isolated branch for an assigned task. |
-| Codex | Implementation and independent tests. Reconciling the existing workspace pieces into one labeled V1 copy. | Write in its own labeled copy or branch. Test other agents' work. |
+| App 1 slot 1 | Team 1 boss. Model not confirmed yet. | Assign Team 1 tasks, check reports and take decisions to Danial. |
+| App 1 slots 2 to 12 | Builders in App 1. Slot 7 is Kimi, not connected yet. Other models not confirmed yet. | Build in their own labeled branch. Report to slot 1. |
+| Claude / Claude Code | Architecture, integration design, security review and independent fact-checking. | Review and design. Write code only in an isolated branch for an assigned task. Report to slot 1. |
+| Codex | Implementation and independent tests. | Write in its own labeled branch. Test other agents' work. Report to slot 1. |
+
+## Team 2: vault organizers
+
+| Agent | Role | May do |
+| --- | --- | --- |
+| Librarian | Team 2 boss. | Assign vault tasks, check reports and take decisions to Danial. |
+| Vault AI, Knowledge Architect, Notebook AI, Trainer | Organize and downsize Akron Vault. | Work in their own labeled copy under the vault rule. Report to the Librarian. |
+
+## IDE agents
+
+Coding agents in Visual Studio, GitHub Copilot, Kilo, Qoder, IntelliJ and GitLab Duo. Each tool has one lead and many helpers. See [IDE agents](/agent-hub/ide-agents).
+
+## Other agents in Danial's notes
+
+These agents appear in older Notion notes. They have no team yet. They take tasks only when Danial or a boss assigns them.
+
+| Agent | Role | May do |
+| --- | --- | --- |
 | ChatGPT / GPT | Work-card structuring, research and checking receipts. | Research and write specs. No code merges. |
-| Muse | Approved setup and integrations. Researching the best additional hosted GPU models for the squad. | Browser-only checks on approved dashboards. No direct writes to core code. |
-| Copilot | Assesses Azure as a hosting candidate. | Read-only assessment. No deployments. |
-| Cursor | Hands-on code editor. Merges code that Danial approved. | Edit the approved project workspace only. |
-| Mistral | Builds the shared headless worker runtime. Fast coding and API schemas. | Write in its own branch. Verify API access and limits first. |
+| Muse | Approved setup and integrations. Researching additional hosted GPU models. | Browser-only checks on approved dashboards. No direct writes to core code. |
+| Cursor | Hands-on code editor. Prepares changes for Danial's approval. | Edit the approved project workspace only. Hand off changes for Danial's approval and integration. |
+| Mistral | Headless worker runtime, fast coding and API schemas. | Write in its own branch. Verify API access and limits first. |
 | Gemini | Packages bounded containers and assesses eligible cloud resources. | Prepare only. Creating resources needs Danial's approval. |
 | Grok | Independent research and challenge review. | Review only. No duplicate implementation. |
-| Kimi | Scoped document retrieval and analysis. | Read and summarize approved sources. |
-| Qwen Studio | Proposes the database choice from what already exists. | Propose only. Never create a database. |
-| Kilo Code | Backup coding agent. | Code in an isolated branch when assigned. |
 | SwarmWorkers | Model-free mechanical work: extraction, inventory, deduplication, calculations and checks. | Use them before spending model calls on mechanical work. |
-
-## Builders
-
-| Builder | Owns | Must not duplicate |
-| --- | --- | --- |
-| Runable | Command HQ front end | Shared backend |
-| Lovable | App 2 Workplace front end | Headquarters, worker engine or a separate database |
-| Replit | Shared dispatcher and worker panel | A new leader, competing UI or cloud host |
-| Teamily AI | Messaging adapter | A separate task queue or autonomous chat loop |
-| VisualMind | Dependency and resource map | The operational source of truth |
-
-Any other builder picks one missing contribution and does not rebuild another builder's scope.

@@ -1,55 +1,41 @@
 ---
 title: "App 1"
-description: "Purpose, functions, status and open decisions for NeuroEclipse App 1, the immersive headquarters with an in-room assistant."
+description: "App 1 is NeuroEclipse v2, the development headquarters with 12 model slots. Purpose, slot status and open decisions."
 ---
 
-App 1 is an immersive, magical 2.5D headquarters with a Summoning Circle and an in-room assistant. It runs on Android in portrait mode. Read [Agent rules](/agent-hub/agent-rules) before you touch it.
+App 1 is NeuroEclipse v2, Danial's development headquarters. Its code lives in the `blueberrydm21-create/neuroeclipse-v2` repository. Read [Agent rules](/agent-hub/agent-rules) before you touch it.
 
 <Warning>
-The sources use the name "App 1" for more than one thing. This page describes App 1 from the App 1 Functional Mind Map. Danial still needs to confirm how it relates to the DeepSeek Command HQ and to Workplace V1. Ask before you build anything that depends on the name.
+App 1 is not the old phone app (`blueberrydm21-create/neuroeclipse`). It is also not the DeepSeek Command HQ or Workplace V1 from older Notion notes. See [Old phone app](/agent-hub/old-phone-app).
 </Warning>
 
 ## Status
 
-- **Priority major rework.** Danial's direction (20 November 2026): App 1 is too bloated. Redesign it to fit a usable assistant.
-- The existing code is a Vite and Capacitor app. Earlier tests passed, but real phone interactions and live agent connections are not verified.
-- The compact layout below is a proposal. It is not approved and has not been built.
+App 1 is a work in progress.
 
 ## Purpose
 
-Give Danial one place to see and direct his AI team, with the assistant as the main focus. Keep every existing capability, but not necessarily twelve separate full-screen rooms.
+App 1 is where Team 1 builds. It holds 12 model slots. Each slot is one AI model on the builder team. See [Teams](/agent-hub/teams).
 
-## Functions
+## Model slots
 
-- **Home / assistant stage:** the assistant has permanent, usable space. Conversation, task entry and one current action. The assistant can expand, go compact or hide.
-- **Workbench:** one hub for tools, workflows, plugin and skill operations, opened as light panels instead of decorative rooms.
-- **Library / activity:** saved templates, reports, status, history and references. Links to App 2 for documents instead of copying them.
-- **Settings / connections:** assistant connection status, permissions, a single and a master disconnect, reduced motion and accessibility.
-- **Subscription connections** (added 1 December 2026): add other services through a shared provider registry with connection status and per-app permissions. No secrets in the app or the repository.
-- **Summon real agents:** summon and stop real, authorized agents only. Never show fake AI replies.
+| Slot | Model | Status |
+| --- | --- | --- |
+| 1 | Not confirmed yet | Team 1 boss. The only slot that talks to Danial. |
+| 2 to 6 | Not confirmed yet | Not confirmed yet |
+| 7 | Kimi | Not connected yet |
+| 8 to 12 | Not confirmed yet | Not confirmed yet |
+
+Never claim a slot is connected unless you have tested it. An installed app is not a working connection.
 
 ## Build rules for App 1
 
-- Keep no more than three main navigation choices at first: Home, Workbench, Library.
-- Every visible button does something real or is clearly disabled with a reason. No buttons baked into images.
-- The app opens and manages local data with no AI key or service connected.
-- Animation runs in real time in code, not as video loops. Include a reduced-motion switch.
-- Touch targets are at least 44px, with screen-reader labels and working Back navigation.
-- Keep the cosmic and gothic visual identity unless Danial approves a change.
-- Never remove or merge rooms or features without Danial's review.
-
-## First job
-
-1. Inventory the existing screens and actions and build a room-to-function table.
-2. Design one compact, assistant-first portrait screen with real buttons and a working workbench panel.
-3. Capture before and after phone screenshots and run accessibility and interaction tests.
-
-Do not start remaking every room until Danial approves.
+- Work only in your own labeled branch of `neuroeclipse-v2`. Never change the original or merge.
+- Report to the slot 1 boss, not to Danial.
+- Never connect a model, add keys or use a paid service without Danial's approval.
 
 ## Open decisions
 
-- How App 1 relates to the DeepSeek Command HQ and Workplace V1.
-- The exact names and functions of the roughly twelve existing rooms.
-- Whether to use the four-group navigation proposal or another approach.
-- Whether optional AI features appear in the first release.
-- The exact provider list and priorities for subscription connections.
+- Which model sits in slot 1 and in slots 2 to 6 and 8 to 12.
+- What App 1 does today, screen by screen, and what is left to build.
+- When and how slot 7 (Kimi) gets connected.
