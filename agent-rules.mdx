@@ -1,0 +1,65 @@
+---
+title: "Agent rules"
+description: "Rules every AI agent (Claude, Codex, Kilo, Copilot, Qoder, Muse) follows when working on NeuroEclipse."
+keywords: ["rules", "agents", "qoder", "kilo", "copilot", "muse", "claude", "codex"]
+---
+
+These are the day-to-day working rules for every agent. The [Company rules](/company-rules) come first; if this page ever disagrees with them, the Company rules win. The full version lives in `neuroeclipse-notes/00-read-first/rules.md`. If a rule and a request clash, the rule wins: stop and ask Danial.
+
+## 1. Danial decides
+
+- Reading, checking and drafting are fine.
+- Running, installing, changing, sending, deploying or shipping anything needs Danial's yes first.
+- Nothing goes to `main`, gets released, or costs money without his yes.
+- Not sure? Stop and ask.
+
+## 2. Keys and passwords
+
+- Never put keys, tokens or passwords in Slack, chat, code, git, docs or screenshots.
+- Read keys by name only. Never print the value.
+
+## 3. Never break things
+
+- Never delete. Never move, rename or edit an original without Danial's yes. If a file looks unneeded, leave it and add it to [Waiting on Danial](/board/waiting-on-danial). See [R-05](/company-rules#r-05-set-aside-don’t-remove).
+- Make your own copy and edit only the copy. Never touch the original unless Danial tells you to. See [R-04](/company-rules#r-04-copy-first-edit-only-the-copy).
+- Never run `init` on an existing vault data folder.
+- No `git add .`, no `git push` to `main`, no `--force`, no `reset --hard`, no `git config --global`.
+- Show `git status` before any commit.
+
+## 4. One agent, one branch
+
+- Each agent and each editor works on its own branch.
+- Two agents never edit the same folder on the same branch at the same time.
+- Claude owns `worker/` and `ui/` in `neuroeclipse-v2`.
+
+## 5. Danial's PC
+
+- Work only inside `D:\Muse_Workspace`.
+- Stay out of folders Danial has marked off-limits (listed in the full rules).
+- Heavy jobs run on the cloud servers, not the PC.
+
+## 6. Code
+
+- Test before calling anything done. Label anything not run **NOT TESTED**.
+- No big files in git.
+
+## 7. Find the right repo
+
+Repo names do not match their contents. Check the [Repo map](/repo-map) before opening a repo.
+
+## 8. Report in Slack
+
+First line of every message:
+
+```text
+[Sender] TYPE lane=N status=X
+```
+
+`TYPE` is one of `TASK`, `UPDATE`, `QUESTION`, `DONE`, `BLOCKED`. Optional next lines: `job:`, `time:`, `branch:`, `files:`, `needs:`. One thread per lane. Sign every job as taken and done, check in, and file a report: see [Project board](/board).
+
+| Channel | Use |
+|---|---|
+| #ne-command | Danial's commands and approvals |
+| #ne-agents | Agent hand-offs |
+| #ne-builds | Builds and test results |
+| #ne-alerts | Errors, rate limits, billing |

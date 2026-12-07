@@ -1,0 +1,51 @@
+---
+title: "Checkpoints and benchmarks"
+sidebarTitle: "Checkpoints"
+description: "The points where Danial checks each app before the next part starts, and the pass or fail tests for each one."
+keywords:
+  - "checkpoints"
+  - "benchmarks"
+  - "milestones"
+  - "acceptance test"
+  - "pass criteria"
+---
+
+A checkpoint is a stop where Danial checks the work before the next part starts. Each one has benchmarks: tests that pass or fail, with no guessing. A checkpoint passes only when every benchmark passes.
+
+## App 1 dev HQ
+
+| Checkpoint | Benchmarks | Status | Job |
+| --- | --- | --- | --- |
+| CP1 Hub (Milestone 1) | `cd worker && npm install && npm test`: all tests pass. After deploy, `/api/health` returns `ok`. | Tests reported passing by Claude. Not deployed. | Danial deploys |
+| CP2 App screens (Milestone 2) | `npm run test:ui`: all browser checks pass, phone and desktop sizes | Reported passing by Claude | none |
+| CP3 Linux workers (Lane 3) | The Lane 3 acceptance test passes all 11 checks, including: nothing runs before approval, Pause stops the process, Kill ends it | UNKNOWN | NE-003 |
+| CP4 Windows and Android apps (Lane 4) | The Windows app and the Android app build from the same `ui/` folder, open, and reach the hub | UNKNOWN | Codex |
+| CP5 Board events | Every work order status change has a saved time, and a post reaches Slack for each one | Not started | NE-007 |
+
+The CP4 and CP5 benchmarks are proposals. Danial can change them.
+
+## App 2 vault
+
+| Checkpoint | Benchmarks | Status | Job |
+| --- | --- | --- | --- |
+| CP1 Vault starts | The app starts even when the folder import part fails to load. `sqlite_vec` is listed or optional. Existing tests pass. | Not started | NE-001 |
+| CP2 Import routes locked | A test shows `/folder`, `/search` and `/stats` refuse a call with no token | Not started | NE-002 |
+| CP3 Real model | An AI answer comes from a real model, not `local-simulation` | Not started | NE-008 |
+| CP4 Librarian first pass | A review list of duplicates and tags exists. The file count and every file's SHA-256 are the same before and after. | Not started | NE-004 |
+
+## Benchmarks for every job
+
+These apply to every job, on top of its checkpoint:
+
+| Benchmark | Pass means |
+| --- | --- |
+| Tests | The test command is in the report with its result, or the report says NOT TESTED |
+| No damage | No file removed, moved or overwritten |
+| No keys | No key, token or password in code, logs, chat or the report |
+| One pull request | One branch and one pull request, never a push to `main` |
+| Paper trail | TAKEN, CHECK-IN, DONE and REPORT blocks are all in the [job file](/board/take-and-complete#the-job-file) |
+| Time | Time taken is in the report, from the TAKEN time to the DONE time |
+
+## Speed
+
+Use the times in the job files to compare agents and tools. The team boss lists the average time taken in the [weekly summary](/board/task-report#weekly-summary-for-danial). Spend expiring credits first: give the biggest jobs to the tools whose trials or credits end soonest.

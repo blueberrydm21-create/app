@@ -1,0 +1,101 @@
+---
+title: "App 2: Vault (Akron Vault)"
+sidebarTitle: "App 2"
+description: "App 2 is Danial's vault (NeuroEclipse Research Vault, repo akron-vault). How to start it, the AIs inside it, what is broken, and what not to do."
+keywords:
+  - "app 2"
+  - "vault"
+  - "akron vault"
+  - "research vault"
+  - "neuroeclipse_vault"
+  - "blomp"
+  - "rclone"
+---
+
+| | |
+|---|---|
+| Repo | `blueberrydm21-create/akron-vault` |
+| Name inside the code | NeuroEclipse Research Vault 0.2.0 |
+| Python package | `neuroeclipse_vault` (run it with `python -m neuroeclipse_vault`) |
+| Stack | Python 3.12, FastAPI, SQLite FTS5 |
+| Address | `http://127.0.0.1:8765` (this computer only) |
+
+App 2 is Danial's own vault. He uploads files, and 4 or 5 AIs inside it help organize and downsize them. **Nothing is ever deleted.** See [Vault processing](/vault-processing) for the copy-and-review flow.
+
+## The AIs inside the vault (Team 2)
+
+The vault already has these AI roles built in (`neuroeclipse_vault/specialists.py`):
+
+| Role | What it can do |
+| --- | --- |
+| Librarian | Inspect files, find duplicates, search, cite, add tags to files it is allowed to organize |
+| Vault AI | Search across vaults, cite, read event timelines |
+| Knowledge Architect | Find related files and links between them |
+| Notebook AI | Search one assigned notebook and cite from it |
+| Trainer | Separate login that can only read training material |
+
+<Warning>
+  The only AI model connected right now is `local-simulation`. It gives fake, fixed answers. No real AI is wired in yet.
+</Warning>
+
+Each AI only sees files Danial grants it, one file at a time. Original file bytes never change; new versions are added instead.
+
+<Warning>
+  Never run `init` on a data folder that already has an archive in it. Use `serve` to open an existing archive.
+</Warning>
+
+## Start it on Windows
+
+Open PowerShell in the `akron-vault` folder.
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+**First time only** (no data folder yet):
+
+```powershell
+.\.venv\Scripts\python.exe -m neuroeclipse_vault --data .\neuroeclipse-data init
+```
+
+`init` prints the owner token once. Save it privately. Never paste it into chat, Slack, git or these docs.
+
+**Every time after that:**
+
+```powershell
+.\.venv\Scripts\python.exe -m neuroeclipse_vault --data .\neuroeclipse-data serve
+```
+
+Open `http://127.0.0.1:8765` and paste the owner token into **Unlock vault**.
+
+## Why it is broken
+
+The repo has one commit: `b30e933` "feat: folder ingestion pipeline". There is no older version to roll back to.
+
+- `neuroeclipse_vault/api.py` line 21 imports the new `ingest` package, and line 322 adds its router. If any import inside `ingest` fails, the whole app fails to start.
+- `ingest` needs `python-frontmatter`, `markdown`, `beautifulsoup4`, `aiohttp` and `numpy`. A failed `pip install` on any of them stops the app.
+- `ingest/embeddings.py` tries to load `sqlite_vec`, which is not in `requirements.txt`.
+- The ingest routes have no login check. Keep the vault on `127.0.0.1` and never put it behind a tunnel.
+
+**First thing to check:** run `serve` and read the first error. It usually names the missing package.
+
+## Name mismatches agents trip on
+
+- Some docs say `python -m neuroeclipse`. The correct module is `neuroeclipse_vault`.
+- `TESTING.md` mentions `NEUROECLIPSE/static/`.
+- `tests/test_vault.py` patches `akron.pool...`. The package was renamed, so those tests may fail.
+
+## Blomp storage (rclone mount)
+
+The vault reads the mount path from the environment variable `RESEARCH_VAULT_BLOMP_MOUNT`. The README says to type `Z:\` in the UI, but the code only reads the variable.
+
+1. Install WinFsp and rclone, and set up a `blomp` remote with `rclone config`.
+2. Window 1: `rclone mount blomp:<bucket> Z: --vfs-cache-mode full --cache-dir $env:TEMP\rclone-cache`
+3. Window 2: `$env:RESEARCH_VAULT_BLOMP_MOUNT = "Z:\"`, then run `serve` in that same window.
+4. In the vault: **Storage pool → Add storage account**, provider `blomp-rclone-mount`.
+5. Test with one small file first.
+
+If you see `Blomp rclone mount is not active; refusing local fallback.` the variable is not set, the mount is not running, or the path is not a real mount.
+
+The Blomp adapter has only been tested against a fake mount, never a live account.

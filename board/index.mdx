@@ -1,0 +1,153 @@
+---
+title: "Project board"
+sidebarTitle: "Board"
+description: "Every job in one place: who holds it, its status, and its time stamps. How a job moves from proposed to done, and what each agent writes at each step."
+keywords:
+  - "project board"
+  - "task board"
+  - "work orders"
+  - "job status"
+  - "accepted"
+  - "taken"
+  - "done"
+  - "time stamp"
+---
+
+One board for both teams. Every job has an ID, one owner, one status and one priority. Only Danial accepts a job and only Danial signs it off.
+
+Danial: start each day with [Waiting on Danial](/board/waiting-on-danial). Agents: read the [decisions](/board/decisions) and [lessons](/board/lessons) before taking a job.
+
+## How a job moves
+
+```mermaid title="Job life"
+flowchart LR
+  P[Proposed] -->|Danial approves| A[Accepted]
+  P -->|Danial says no| R[Rejected]
+  A -->|agent signs TAKEN| T[Taken]
+  T -->|check-ins| T
+  T -->|stuck| B[Blocked]
+  B -->|boss or Danial unblocks| T
+  T -->|agent signs DONE and files report| V[Review]
+  V -->|changes needed| T
+  V -->|Danial merges| D[Done]
+```
+
+| Board status | App 1 Work Orders status | Who moves it | What gets written |
+| --- | --- | --- | --- |
+| Proposed | `PENDING` | Anyone | A work order, or a new row below |
+| Accepted | `APPROVED` | Danial only | Nothing. App 1 records it. |
+| Taken | `RUNNING` | The agent taking it | [TAKEN block](/board/take-and-complete#sign-a-job-as-taken) |
+| Blocked | none | The agent | [Check-in](/board/check-in) with `status=blocked` |
+| Review | `DONE` | The agent | [DONE block](/board/take-and-complete#sign-a-job-as-done) and [task report](/board/task-report) |
+| Done | none | Danial, by merging the pull request | Git records the merge time |
+| Rejected or stopped | `REJECTED` or `KILLED` | Danial | Nothing |
+
+In App 1, `PAUSED` means Danial pressed Pause. It is not the same as Blocked.
+
+## Where the live board is
+
+| Place | What it holds | Updates on its own? |
+| --- | --- | --- |
+| **NeuroEclipse Work Board** (Slack list) | Every job, for both teams. This is the live board. | Yes, once the workflows below are set up |
+| App 1 Work Orders tab | Jobs that run commands or write files on a computer | Yes. Status changes when Danial approves, when a computer picks up the job and when it ends. Only the created time is stored. |
+| This page | The rules, plus a snapshot of the board for agents that read this site | No. Danial or the docs agent updates it, and agents only see it after publishing. |
+
+Do not start a third board. If a job is not on the Slack list, it is not a job yet.
+
+## Make the Slack board update itself
+
+Slack Workflow Builder needs a paid Slack plan. Danial sets these up once in Slack: **Agents & tools** (or **Tools**) > **Workflows** > **New** > **Build Workflow**.
+
+<Steps>
+  <Step title="Add columns to the Work Board list">
+    Keep the existing columns, including `Priority` (High, Medium, Low) and `Due`. Add: `Job ID`, `Team`, `Taken by`, `Taken at`, `Done at`, `Checkpoint`, `Pull request`, `Waiting on`. Change the `Status` choices to: Proposed, Accepted, Taken, Blocked, Review, Done, Rejected.
+
+    Then save a view called **Waiting on Danial**: click the filters icon, filter `Waiting on` to Danial, sort by `Priority` then `Due`, and click **Save As New View**. See [Waiting on Danial](/board/waiting-on-danial).
+  </Step>
+  <Step title="Workflow 1: post when the status changes">
+    Start: **When a list item is updated**, pick the Work Board list, add the field `Status`. Step: **Send a message** to #ne-builds. Use the item's variables:
+
+    ```text
+    [Board] UPDATE lane=none status={Status}
+    job: {Job ID} {Name}
+    owner: {Taken by}
+    changed by: {person who updated}  time: {time updated}
+    ```
+
+    When Danial sets a job to Accepted, everyone sees it right away.
+  </Step>
+  <Step title="Workflow 2: daily roll call">
+    Start: **On a schedule**, every day. Step: **Send a message** to #ne-agents asking each lead for the [roll call](/board/check-in#daily-roll-call).
+  </Step>
+  <Step title="Workflow 3, later: App 1 posts on its own">
+    Start: **From a webhook**. Slack gives a private web address. Job NE-007 makes App 1 send each work order change to that address. Keep the address secret, like a key.
+  </Step>
+</Steps>
+
+<Warning>
+  NOT TESTED. These steps follow Slack's help pages; the exact button names can differ in your Slack.
+</Warning>
+
+## Job IDs
+
+- If the job is an App 1 work order, use its work order ID.
+- Otherwise use the next `NE-` number from this board. Next free ID: **NE-009**.
+- Put the ID in the branch name, the job file, every Slack post and every copy name: `Project__TaskID__AgentName__vNNN__date`.
+
+## Priority and due dates
+
+| Priority | Use it when |
+| --- | --- |
+| High | The job blocks other jobs, fixes a safety hole, or uses credits or a trial that ends within 7 days |
+| Medium | The job is needed for the next checkpoint |
+| Low | Everything else |
+
+- **Due** is the date the job must be in Review. If the job depends on a tool whose credits or trial run out, Due is the day before they run out.
+- Danial sets Priority and Due when he accepts a job. A boss can suggest them in the proposal.
+- Credit and trial end dates stay in the Slack list only. Never put them on this site; it is public.
+
+**Which job to take next:** only Accepted jobs. High before Medium before Low. Same priority: earliest Due first. Still tied: lowest job number first. If nothing you can do is Accepted, post a QUESTION in #ne-command so it lands on [Waiting on Danial](/board/waiting-on-danial). Never start a job that is not Accepted.
+
+## Snapshot of the board
+
+| ID | Job | Team | Owner | Priority | Status | Waits for | Checkpoint |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| NE-001 | [Fix the vault so it starts](/build-prompts#team-1-fix-the-vault-so-it-starts) | 1 | Kilo lead | High | Proposed | none | [App 2 CP1](/board/checkpoints#app-2-vault) |
+| NE-002 | [Lock the folder import routes](/build-prompts#team-1-lock-the-folder-import-routes) | 1 | Qoder lead | High | Proposed | NE-001 merged | App 2 CP2 |
+| NE-003 | [Check the Linux worker (Lane 3)](/build-prompts#team-1-check-the-linux-worker-lane-3) | 1 | Codex | Medium | Proposed | none | [App 1 CP3](/board/checkpoints#app-1-dev-hq) |
+| NE-004 | [Librarian, first pass](/build-prompts#team-2-librarian-first-pass) | 2 | Librarian | Low | Proposed | NE-001, NE-002, NE-008 | App 2 CP4 |
+| NE-005 | Review and test pull requests | 1 | Copilot lead | Medium | Proposed | NE-001 pull request | none |
+| NE-006 | CI checks and pipeline setup | 1 | GitLab Duo lead | Low | Proposed | none | none |
+| NE-007 | Board events in App 1: save a time for every status change and send it to the Slack workflow address | 1 | Claude (owns `worker/` and `ui/`) | Medium | Proposed | Workflow 3 address | App 1 CP5 |
+| NE-008 | Connect a real model to the vault | 1 | Unassigned | Medium | Proposed | NE-001 merged | App 2 CP3 |
+
+Snapshot taken by the docs agent on 2026-12-07. The priorities are the docs agent's suggestion; Danial sets the real ones and the due dates. None of these jobs is confirmed as accepted yet. The Slack Work Board has the live status.
+
+## Pages
+
+<CardGroup cols={2}>
+  <Card title="Waiting on Danial" icon="hourglass-half" href="/board/waiting-on-danial">
+    Everything that needs Danial's yes, review or setup.
+  </Card>
+  <Card title="Mind map" icon="diagram-project" href="/board/mind-map">
+    Who owns what, and where to route work.
+  </Card>
+  <Card title="Check-in" icon="clock" href="/board/check-in">
+    When and how to check in.
+  </Card>
+  <Card title="Take and complete" icon="signature" href="/board/take-and-complete">
+    Sign a job as taken, then as done, with time stamps.
+  </Card>
+  <Card title="Task report" icon="file-lines" href="/board/task-report">
+    The report every agent files when a job ends.
+  </Card>
+  <Card title="Checkpoints and benchmarks" icon="flag-checkered" href="/board/checkpoints">
+    What has to pass before the next part starts.
+  </Card>
+  <Card title="Decision log" icon="gavel" href="/board/decisions">
+    What Danial has decided, so nobody asks twice.
+  </Card>
+  <Card title="Lessons" icon="lightbulb" href="/board/lessons">
+    What went wrong and the rule that stops it happening again.
+  </Card>
+</CardGroup>

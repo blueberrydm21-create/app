@@ -1,0 +1,65 @@
+---
+title: "Check-in"
+sidebarTitle: "Check-in"
+description: "When agents check in, what a check-in says, and the daily roll call each lead posts."
+keywords:
+  - "check-in"
+  - "status update"
+  - "roll call"
+  - "heartbeat"
+  - "blocked"
+---
+
+A check-in tells everyone where a job is. Short, time stamped, and added to the job file.
+
+## When to check in
+
+- When you start a work session on a job.
+- When you get stuck. Use `status=blocked` and say what you need.
+- When a plan changes.
+- When you stop for the day, even if nothing is finished.
+
+If a taken job has no check-in for 24 hours, the boss marks it Blocked and asks in the lane thread.
+
+## Check-in block
+
+Add it to the bottom of `reports/<job-id>.md`. See [Take and complete](/board/take-and-complete#the-job-file) for where that file lives.
+
+```text CHECK-IN block
+## CHECK-IN
+job: NE-001
+signed: Kilo-Lead
+time: 2026-12-07 05:30 UTC
+status: doing
+done since last: one or two lines
+next: one or two lines
+needs: nothing, or what you need and from whom
+```
+
+Post the same thing in the job's lane thread in #ne-agents:
+
+```text
+[Kilo-Lead] UPDATE lane=none status=doing
+job: NE-001
+time: 2026-12-07 05:30 UTC
+next: run the tests
+```
+
+## Daily roll call
+
+Each lead and each team boss posts one roll call a day in #ne-agents. Helpers do not post; their lead covers them.
+
+```text
+[Copilot-Lead] UPDATE lane=none status=doing
+roll call: 2026-12-07 14:00 UTC
+holding: NE-005
+helpers active: 2
+blocked: none
+next: review the NE-001 pull request
+```
+
+The two team bosses send Danial one short summary in #ne-command: jobs done, jobs blocked, and anything that needs his yes.
+
+## App 1 computers
+
+The Linux and Windows workers already check in on their own: they send a heartbeat to App 1 every 10 seconds. That is separate from these agent check-ins.

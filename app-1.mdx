@@ -1,0 +1,71 @@
+---
+title: "App 1: NeuroEclipse v2 dev HQ"
+sidebarTitle: "App 1"
+description: "App 1 is the NeuroEclipse v2 dev HQ in the neuroeclipse-v2 repo: 12 AI slots on NVIDIA hosted models (Nemotron first) for infrastructure and app building."
+keywords:
+  - "app 1"
+  - "nemotron"
+  - "nvidia"
+  - "dev hq"
+  - "hub"
+  - "neuroeclipse-v2"
+  - "team 1"
+---
+
+App 1 is Danial's private dev HQ. Its 12 AI slots plan and build the infrastructure and the other planned apps. Danial says it is up and still a work in progress.
+
+|  |  |
+| --- | --- |
+| Repo | `blueberrydm21-create/neuroeclipse-v2` |
+| Hub | Cloudflare Worker `neuroeclipse-hub` with a D1 database and Durable Objects (`worker/`) |
+| App screens | Plain HTML/JS in `ui/` (no build step) |
+| Desktop and Android shells | Tauri v2 in `src-tauri/` |
+| Computer program for approved jobs | `sandbox-worker/worker_node.py` (Linux) |
+| Models | NVIDIA hosted API, shared limit of 40 calls per minute, 2 minute pause after "too many requests" |
+| Read first | `HANDOFF_FOR_CODEX.md` and `worker/API.md` |
+
+<Note>
+  The older phone app in the `neuroeclipse` repo is not App 1. See [Old phone app](/old-phone-app). App 2 is the [vault](/akron-vault).
+</Note>
+
+## The 12 slots (Team 1)
+
+From `worker/src/agents.json` and `worker/src/index.ts`. Every slot's work is checked by another slot (maker and checker).
+
+| Slot | Job | Model | Checked by |
+| --- | --- | --- | --- |
+| 1 | Coordinator / orchestrator | Nemotron 3.5 Lightning 30B | 6 |
+| 2 | UX researcher | Nemotron 3 Nano Omni 30B | 6 |
+| 3 | Developer documentation writer | Nemotron 3.5 Bolt E4B | 8 |
+| 4 | QA / test automation engineer | GLM 5.3 Flash | 8 |
+| 5 | Frontend engineer | Nemotron 3.5 Super VL 120B | 8 |
+| 6 | Software architect | Nemotron 3 Ultra 550B | 8 |
+| 7 | Prompt and agent engineer | Kimi K3.1 Pro (not connected yet) | 8 |
+| 8 | Code reviewer | Mistral Large 4 | 6 |
+| 9 | DevOps / CI-CD engineer | MiniMax M3.1 Flash | 8 |
+| 10 | Research analyst | Inkling 2 Small | 6 |
+| 11 | Project manager | Step 5 Preview | 6 |
+| 12 | Backend engineer | Laguna XS 2.1 | 8 |
+
+Five slots run Nemotron models. The rest are other models served through the same NVIDIA account.
+
+## What the app has
+
+Overview, Team Chat, Contacts, Work Orders, Tool Library, Live Coding, Live CLI, Cloud Fleet, Connections, Usage and Billing, Knowledge, Projects.
+
+## How work runs
+
+1. Slot 1 splits a request into tasks and posts the plan.
+2. Each task becomes a **work order** that waits as PENDING.
+3. **Only Danial approves.** No agent or program may call the approve route.
+4. After approval, a computer (the Linux worker or the Windows PC) claims the job, streams its output to Live CLI, and obeys Pause and Kill.
+
+Do not build a second work queue. The hub is the queue.
+
+## Who owns what
+
+- Claude owns `worker/` and `ui/`. Ask in the lane thread instead of editing them.
+- Codex owns Lane 3 (`sandbox-worker/`) and Lane 4 (`src-tauri/`, build workflows).
+- Keys are read by name from Danial's private vault. Never print or paste them.
+
+Follow the [Agent rules](/agent-rules) and see [Teams](/teams) for how App 1 talks to App 2.

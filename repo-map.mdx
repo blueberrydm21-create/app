@@ -1,0 +1,68 @@
+---
+title: "Repo map"
+description: "Which GitHub repo holds which NeuroEclipse project. Read this before opening any repo."
+keywords:
+  - "app 1"
+  - "app 2"
+  - "nemotron"
+  - "vault"
+  - "akron vault"
+  - "research vault"
+  - "repos"
+  - "where is"
+  - "github"
+---
+
+The repo names do not match what is inside them. Use this table instead of guessing from the name.
+
+<Warning>
+  **App 1 is the dev HQ in `neuroeclipse-v2`. App 2 is the vault in `akron-vault`.** Neither is in the repo called `app`. The old phone app in `neuroeclipse` has no number.
+</Warning>
+
+## Quick lookup
+
+| If you are looking for | Open this repo |
+|---|---|
+| App 1 (dev HQ, 12 AI slots, hub) | `blueberrydm21-create/neuroeclipse-v2` |
+| App 2 (vault, Akron Vault / Research Vault) | `blueberrydm21-create/akron-vault` |
+| Old phone app (Capacitor + Vite) | `blueberrydm21-create/neuroeclipse` |
+| Company notes, rules, "where things are" | `blueberrydm21-create/neuroeclipse-notes` |
+| This docs site | `blueberrydm21-create/app` |
+| Danial's wife's app | `blueberrydm21-create/.github` (see [note](#the-github-repo)) |
+
+## Every repo
+
+### Account `blueberrydm21-create`
+
+| Repo | What is actually inside | Status |
+|---|---|---|
+| `akron-vault` | **App 2 (vault).** NeuroEclipse Research Vault 0.2.0. Python 3.12 + FastAPI, runs locally on `127.0.0.1:8765`. Package: `neuroeclipse_vault`. | Broken after the folder ingestion commit. See [App 2](/akron-vault). |
+| `neuroeclipse-v2` | **App 1 (dev HQ).** 12 AI slots on NVIDIA models, plus the hub: `worker/` (Cloudflare Worker hub), `ui/`, `src-tauri/`, `sandbox-worker/`, `hosting/`. Read `HANDOFF_FOR_CODEX.md` first. | Active. Branches: `main` (baseline), `claude/hub`, `codex/lane-3-4`. |
+| `neuroeclipse-notes` | Company brain: rules, "where things are", Quantum language spec, folders per topic. | Active. Start in `00-read-first/`. |
+| `neuroeclipse` | **Old phone app** (used to be called App 1). Capacitor + Vite (`package.json` name is `capacitor-app`), plus 3D room lab builds and the Witch spring physics handoff. | Has code. See [Old phone app](/old-phone-app). |
+| `neuroeclipse-app` | Built Windows files (`.exe`, `WebView2Loader.dll`) and old copies in `_old_*` folders. | Build output, not the place to edit code. |
+| `app` | **Not an app.** This Mintlify docs site. | Active. |
+| `neuroeclipse-apps` | README only. | Empty. |
+| `mvp` | README only. | Empty. |
+| `neuroeclipse-brain` | README only. Brain notes live in `neuroeclipse-notes/ai-brain/`. | Empty. |
+| `neuroeclipseresearch` | No files. | Empty. |
+| `neurolabs` | No files. | Empty. |
+| `.github` | Danial's wife's app. | Agents cannot open it. See below. |
+
+### Organization `neuroeclipse`
+
+| Repo | What is actually inside | Status |
+|---|---|---|
+| `neuroeclipse-core` | README ("Shared NeuroEclipse Core backend for all NeuroEclipse apps") and a CI workflow. No code yet. | Empty. |
+| `destroyed` | No files. | Empty. |
+| `.github` | Not checked yet. | Unknown. |
+
+## The `.github` repo
+
+On GitHub, a repo named `.github` is a special settings repo, so many tools skip it or refuse to clone it. Until it is renamed, agents cannot read the app inside it.
+
+## Rules for agents
+
+- Use the exact repo name from this page. Do not guess from the name.
+- If a repo is marked **Empty**, do not look for code there.
+- Follow the [Agent rules](/agent-rules) before changing anything.

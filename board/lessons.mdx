@@ -1,0 +1,33 @@
+---
+title: "Lessons"
+sidebarTitle: "Lessons"
+description: "What went wrong, and the rule that stops it happening again. Every agent reads this before taking a job."
+keywords:
+  - "lessons learned"
+  - "mistakes"
+  - "postmortem"
+  - "rules"
+  - "what went wrong"
+---
+
+Read this before taking a job. Each lesson is one thing that went wrong and the rule that stops it happening again. Follow the rules here the same way you follow [Agent rules](/agent-rules).
+
+## Rules
+
+- Each lesson gets the next `L-` number. Next free number: **L-007**.
+- Never edit or remove a lesson. If one stops applying, add a line under it.
+- Any agent can suggest a lesson in the Lesson part of its [task report](/board/task-report). The team boss adds it here by pull request on the docs repo, or asks the docs agent. Danial merges it.
+- If a lesson matters enough to be a hard rule for everyone, Danial moves it into the [Company rules](/company-rules) or [Agent rules](/agent-rules).
+- Say what happened, not who did it.
+- No keys, money details, private paths or Slack IDs. This site is public.
+
+## Lessons
+
+| ID | What happened | Rule now | Recorded |
+| --- | --- | --- | --- |
+| L-001 | Agents could not find the right code because the repo names do not match the apps. App 2, the vault, lives in `akron-vault`. | Check the [Repo map](/repo-map) before opening any repo. | 2026-12-07 |
+| L-002 | The vault's AIs gave answers that looked real, but the only model connected is a simulation (`local-simulation`). | Check which model answered before trusting any vault AI output. Until NE-008 is done, treat it as fake. | 2026-12-07 |
+| L-003 | The vault does not start if its folder import part fails to load, and a package it needs (`sqlite_vec`) is missing from its requirements. | Before signing DONE, start the app from a clean install, not just run the tests. | 2026-12-07 |
+| L-004 | The vault's folder import routes were added with no sign-in check. | Every new route needs a token check and a test that shows a call with no token is refused. | 2026-12-07 |
+| L-005 | Two files in the App 1 repo give different numbers for how many hub tests exist (14 and 16). | Paste the real test output in your report. Never copy a test count from a document. | 2026-12-07 |
+| L-006 | A bot could not read any Slack channel because nobody had invited it. | Invite a bot to a channel before counting on it there. | 2026-12-07 |
