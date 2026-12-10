@@ -18,7 +18,7 @@ Read this before starting any job. If you are lost, find your box on the map and
 ```mermaid
 mindmap
   root((Danial decides))
-    App 1 dev HQ
+    App 1 — dev HQ
       Team 1 builders
         Slot 1 Coordinator is boss
         12 model slots
@@ -26,7 +26,7 @@ mindmap
         Codex owns Lane 3 and Lane 4
       Work Orders queue
       Linux and Windows workers
-    App 2 vault
+    App 2 — Agent Long-Term Memory Vault
       Team 2 organizers
         Librarian is boss
         Vault AI
@@ -35,6 +35,16 @@ mindmap
         Trainer optional
       Four fixes before real use
       Never delete move or overwrite
+    Vault Processing
+      Copies only
+      Originals set aside for review
+    The Board
+      Mind map
+      Decision log
+      Check-in
+    Azure — TBD awaiting Danial confirmation
+    Runner — TBD awaiting Danial confirmation
+    Master — TBD awaiting Danial confirmation
     IDE leads
       Copilot lead
       Kilo lead
@@ -56,6 +66,8 @@ mindmap
       Build prompts
 ```
 
+Azure, runner and master are open items. Nothing concrete about them is recorded in the repo yet, so they stay TBD until Danial confirms. See [D-012 to D-014](/board/decisions).
+
 Use the zoom and full screen buttons on the map to read it on a phone.
 
 ## Where to route work
@@ -65,7 +77,7 @@ Use the zoom and full screen buttons on the map to read it on a phone.
 | `worker/` or `ui/` in App 1 | Claude. Do not edit; ask. | Lane thread in #ne-agents |
 | `sandbox-worker/` (Lane 3) | Codex | Lane 3 thread |
 | `src-tauri/` or build workflows (Lane 4) | Codex | Lane 4 thread |
-| Vault code in `akron-vault` | Slot 1 Coordinator, who gives it to an IDE lead | #ne-agents |
+| Vault code in App 2 | Slot 1 Coordinator, who gives it to an IDE lead | #ne-agents |
 | Vault files: tags, duplicates, summaries | Librarian | #ne-agents |
 | Pull request review and tests | Copilot lead | #ne-builds |
 | CI and pipelines | GitLab Duo lead | #ne-builds |
@@ -94,3 +106,5 @@ Post it in #ne-agents. Then:
 2. Each `decided:` line goes in the [decision log](/board/decisions) the same day. Anything that went wrong goes in [Lessons](/board/lessons).
 2. If the map changed, the docs agent updates this page when Danial asks.
 3. Every agent touched by a decision gets it through its boss, not from the session.
+
+Last updated: 2026-12-09.

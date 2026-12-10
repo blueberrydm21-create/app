@@ -1,26 +1,33 @@
 ---
-title: "App 2: Vault (Akron Vault)"
+title: "App 2 — Agent Long-Term Memory Vault"
 sidebarTitle: "App 2"
-description: "App 2 is Danial's vault (NeuroEclipse Research Vault, repo akron-vault). How to start it, the AIs inside it, what is broken, and what not to do."
+description: "App 2 — Agent Long-Term Memory Vault is Danial's long-term memory vault for agents. How to start it, the AIs inside it, what is broken, and what not to do."
 keywords:
   - "app 2"
+  - "long-term memory"
+  - "agent memory"
   - "vault"
-  - "akron vault"
   - "research vault"
   - "neuroeclipse_vault"
   - "blomp"
   - "rclone"
 ---
 
+# App 2 — Agent Long-Term Memory Vault
+
+<Note>
+  Provenance: this page was formerly "App 2: Vault (Akron Vault)" and lived at `/akron-vault`. It was renamed on 2026-12-09 (see [D-011](/board/decisions)). The GitHub repository keeps its original name, `blueberrydm21-create/akron-vault`, until Danial renames it.
+</Note>
+
 | | |
 |---|---|
-| Repo | `blueberrydm21-create/akron-vault` |
+| Repo | App 2 vault repo — GitHub name unchanged; see [D-011](/board/decisions) |
 | Name inside the code | NeuroEclipse Research Vault 0.2.0 |
 | Python package | `neuroeclipse_vault` (run it with `python -m neuroeclipse_vault`) |
 | Stack | Python 3.12, FastAPI, SQLite FTS5 |
 | Address | `http://127.0.0.1:8765` (this computer only) |
 
-App 2 is Danial's own vault. He uploads files, and 4 or 5 AIs inside it help organize and downsize them. **Nothing is ever deleted.** See [Vault processing](/vault-processing) for the copy-and-review flow.
+App 2 is Danial's own long-term memory vault for his agents. He uploads files, and 4 or 5 AIs inside it help organize and downsize them. **Nothing is ever deleted.** See [Vault processing](/vault-processing) for the copy-and-review flow.
 
 ## The AIs inside the vault (Team 2)
 
@@ -46,7 +53,7 @@ Each AI only sees files Danial grants it, one file at a time. Original file byte
 
 ## Start it on Windows
 
-Open PowerShell in the `akron-vault` folder.
+Open PowerShell in the App 2 vault repo folder.
 
 ```powershell
 py -3.12 -m venv .venv

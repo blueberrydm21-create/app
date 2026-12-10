@@ -1,6 +1,6 @@
 ---
 name: "neuroeclipse-start"
-description: "Find the right NeuroEclipse repo and follow the team rules. Use before opening any NeuroEclipse repo, or when asked about App 1 (dev HQ), App 2 (vault), Akron Vault, the Research Vault, the two AI teams or company notes."
+description: "Find the right NeuroEclipse repo and follow the team rules. Use before opening any NeuroEclipse repo, or when asked about App 1 (dev HQ), App 2 — Agent Long-Term Memory Vault, the Research Vault, the two AI teams or company notes."
 metadata:
   author: "danial"
   version: "1.2"
@@ -15,7 +15,7 @@ Repo names do not match their contents. Never guess from the name.
 | Looking for | Repo |
 | --- | --- |
 | App 1 (dev HQ, 12 AI slots, hub) | `blueberrydm21-create/neuroeclipse-v2` (read `HANDOFF_FOR_CODEX.md` first) |
-| App 2 (vault, Akron Vault / Research Vault) | `blueberrydm21-create/akron-vault` (Python package `neuroeclipse_vault`) |
+| App 2 — Agent Long-Term Memory Vault (Research Vault) | Same GitHub repo as before; exact name on https://neuro-eclipse-research.mintlify.app/app-2 (Python package `neuroeclipse_vault`) |
 | Old phone app (Capacitor + Vite, no number) | `blueberrydm21-create/neuroeclipse` |
 | Company notes and full rules | `blueberrydm21-create/neuroeclipse-notes` (start in `00-read-first/`) |
 | This docs site (not an app) | `blueberrydm21-create/app` |
@@ -24,7 +24,7 @@ Empty, do not look for code: `neuroeclipse-apps`, `mvp`, `neuroeclipse-brain`, `
 
 Full table: [https://neuro-eclipse-research.mintlify.app/repo-map](https://neuro-eclipse-research.mintlify.app/repo-map)
 
-## Start Akron Vault (Windows)
+## Start App 2 — Agent Long-Term Memory Vault (Windows)
 
 ```powershell
 py -3.12 -m venv .venv
