@@ -1,0 +1,72 @@
+---
+title: "Live status: power push"
+sidebarTitle: "Live status"
+description: "What is tested and passing, what is flagged and being fixed, and where the files stand, for the NeuroEclipse Factory and Vault power push."
+keywords:
+  - "status"
+  - "power push"
+  - "pass"
+  - "flagged"
+  - "blockers"
+  - "test results"
+---
+
+This page is the status half of the board. It shows what is proven, what is broken and what is being fixed. Approved work itself runs in the **Work Orders** tab, not here.
+
+**Snapshot from Danial's power push note, 2026-12-10.** Numbers are from the last check. Anything not listed as PASS is not proven.
+
+## Tested and passing
+
+| App | What was tested | Result |
+| --- | --- | --- |
+| App 1 | Opens directly, no lock | PASS |
+| App 1 | Factory unlock: profiles, work orders, tabs | PASS, live |
+| App 1 | Rooms scroll and zoom, phantom room, invite covering, upload button, approval gate bound to each order | PASS, 238/238 |
+| App 1 | Lock-back regression fixed | PASS, 240/240, health 200 |
+| App 1 | PC live terminal (PTY) in the CLI booth | PASS |
+| OMC server | Reachable | PASS |
+| App 2 | UI and tests | 69/69 at last check |
+| App 2 | Vault backend, search and vaults | PASS |
+| App 2 | AI wiring | PASS, except the Perplexity decider (below) |
+| App 2 | Document search finds HubSync, Castle and subscriptions, with citations | PASS |
+| App 2 | Renamed to NeuroEclipse Vault, mind map stale fix | Reported PASS by Qwen. Not checked by a second agent yet. |
+
+## Flagged and being fixed
+
+| Problem | State | Job |
+| --- | --- | --- |
+| OMC executor not installed. The approved TEST OMC disk check is queued, not run. | Blocked on Danial: key and sudo step, plus the App 1 Tailscale-only bind decision. Prep kit is done. | NE-009 |
+| App 2 notebooks: multiple notebooks, each one opens | Building | NE-010 |
+| App 2 AI connector into the screens (it was standalone) | Building | NE-011 |
+| Search regression: one test word dropped from 1 hit to 0 | Fix, then verify | NE-012 |
+| Nemotron answers in the 12-AI squad are slow, about 200 seconds. Likely one key shared by all. | Not started | NE-013 |
+| Perplexity decider is listed in the catalog, but its chat endpoint returns 404. Not callable. | Flagged | NE-017 |
+| PC main drive is low: about 20 GB free | Not started | NE-014 |
+| PC updates: safe CLI updates started. One installer waits for Danial's UAC yes at home. | Waiting on Danial | none |
+| Linux updates: the script is ready | Waiting on Danial's SSH and sudo | none |
+| Mic, recording and read-aloud | Not tested. No mic available right now. | NE-016 |
+
+## Files and storage
+
+| What | Count at last check |
+| --- | --- |
+| Vault document ledger | 1,314 entries |
+| Notion documents loaded | 461 |
+| Company folder loaded | 168 of 168 |
+| Company fix and audit lists loaded | 4 of 4 |
+| Fastio copy | 13,348 files, about 8 GB. Loading was still running, so there is no final count. |
+
+- The PC main drive is nearly full. The big PC drive has plenty of free space.
+- The simulated 10,000 GB storage pool is **not real**. Never count it.
+- External storage is only linked to the apps for now, so it sits closer to the files. Label only the linked one.
+- The OMC server sends its storage files, especially IDE files, to external storage to save server space.
+
+## What the App 1 squad can do now
+
+- See every tab.
+- Fill in its own profiles with chosen names.
+- Send real work-order requests to the PC or the OMC server.
+- Use approved abilities.
+- Chat AI sits bottom-right on every layer.
+
+Squad and owners are on the [mind map](/board/mind-map). Open jobs are on the [board](/board#power-push-jobs).

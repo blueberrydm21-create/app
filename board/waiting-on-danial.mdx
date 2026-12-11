@@ -19,7 +19,7 @@ Nothing moves without Danial's yes. This page keeps everything that needs him in
 | --- | --- | --- |
 | Accept | Says yes or no to a Proposed job, and sets its priority and due date | New jobs on the [board](/board) |
 | Merge | Reviews and merges a pull request. This moves the job to Done. | Jobs in Review |
-| Set-aside files | Looks at files an agent flagged instead of removing them, and decides what happens to them | Flagged files ([R-05](/company-rules#r-05-set-aside-dont-remove)) and the vault review list |
+| Set-aside files | Looks at files an agent flagged instead of removing them, and decides what happens to them | Flagged files ([R-05](/company-rules#r-05-set-aside-don’t-remove)) and the vault review list |
 | Rule change | Approves, changes or rejects a suggested rule | [Company rules](/company-rules#how-the-rules-change) |
 | Question | Answers a question no boss can answer | QUESTION posts with `needs: Danial` |
 | Setup | Does something only he can do: keys, payments, deploys, Slack settings, publishing this site | Agents and the docs agent |
@@ -49,12 +49,27 @@ While you wait, take another Accepted job or post a check-in with `status=blocke
 
 ## Waiting on Danial now
 
-Snapshot by the docs agent on 2026-12-07. The Slack view has the live list.
+### Power push (2026-12-10)
+
+| # | Type | What | Why it matters |
+| --- | --- | --- | --- |
+| P1 | Setup | Do the key and sudo step for the OMC executor | NE-009 cannot install or run the disk check until then |
+| P2 | Question | Should App 1 bind to Tailscale only? | NE-009 is blocked on this choice |
+| P3 | Setup | Press yes on the waiting PC installer (UAC), at home | Finishes the safe PC updates |
+| P4 | Setup | Run the ready Linux updates script with SSH and sudo | Keeps the OMC server current |
+| P5 | Accept | Accept or reject NE-009 to NE-024 on the [board](/board#power-push-jobs), and set due dates | Agents can only start Accepted jobs |
+| P6 | Rule change | Approve [Company rules](/company-rules) v1.1: AI may move, file and place in trash; only Danial creates folders and deletes | Until approved, agents follow v1.0 and move nothing |
+| P7 | Question | The open questions in the [decision log](/board/decisions#open-questions) | Each one blocks a routing or ownership choice |
+| P8 | Setup | Plug in a mic when you can | NE-016 needs it |
+
+### Earlier list (2026-12-07)
+
+Snapshot by the docs agent on 2026-12-07. Not re-checked since.
 
 | # | Type | What | Why it matters |
 | --- | --- | --- | --- |
 | 1 | Publish | Say "publish" for this docs site | Agents only see the board, rules and prompts after the site is published |
-| 2 | Accept | Accept or reject NE-001 to NE-008 on the [board](/board#snapshot-of-the-board), and set due dates | No agent can start until a job is Accepted. NE-001, NE-003 and NE-006 have nothing in their way. |
+| 2 | Accept | Accept or reject NE-001 to NE-008 on the [board](/board#earlier-jobs), and set due dates | No agent can start until a job is Accepted. NE-001, NE-003 and NE-006 have nothing in their way. |
 | 3 | Setup | Add the new columns, the Waiting on Danial view and workflows 1 and 2 to the Slack Work Board | Makes the board update itself |
 | 4 | Question | Can the Planner accept jobs, or only propose them? | Until answered, only Danial accepts. See [open questions](/board/decisions#open-questions). |
 | 5 | Setup | Deploy the App 1 hub (`worker\Deploy-Hub.ps1`) | App 1 checkpoint CP1 |

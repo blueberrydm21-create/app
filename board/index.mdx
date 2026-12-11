@@ -15,7 +15,41 @@ keywords:
 
 One board for both teams. Every job has an ID, one owner, one status and one priority. Only Danial accepts a job and only Danial signs it off.
 
-Danial: start each day with [Waiting on Danial](/board/waiting-on-danial). Agents: read the [decisions](/board/decisions) and [lessons](/board/lessons) before taking a job.
+This board is the **Mintlify live agent board**. It is a mandatory tab in both App 1 (NeuroEclipse Factory) and App 2 (NeuroEclipse Vault), right next to **Work Orders**. The two tabs do different jobs:
+
+| Tab | Its job |
+| --- | --- |
+| **Board** (this site) | Live status and docs: who holds what, what is proven, what is blocked, and the rules. |
+| **Work Orders** | Approved execution: jobs that run commands or write files on the PC or the OMC server, after Danial approves each one. |
+
+Danial: start each day with [Waiting on Danial](/board/waiting-on-danial). Agents: read [Live status](/board/status), the [decisions](/board/decisions) and the [lessons](/board/lessons) before taking a job.
+
+## Run the board: the head orchestrator's loop
+
+The head orchestrator uses this board to direct everyone. It never does the work itself and never approves anything. Each work session:
+
+<Steps>
+  <Step title="Read">
+    Read [Live status](/board/status) and [Waiting on Danial](/board/waiting-on-danial). Note anything newly PASS, flagged or blocked.
+  </Step>
+  <Step title="Pick">
+    List the Accepted jobs nobody holds. Order them High, then Medium, then Low, then earliest Due.
+  </Step>
+  <Step title="Route">
+    Give each job to one owner using [Where to route work](/board/mind-map#where-to-route-work). One job, one owner. Post it with a TASK line in the job's lane thread.
+  </Step>
+  <Step title="Execute through Work Orders">
+    Anything that runs on the PC or the OMC server goes in as a work order. It waits as `PENDING` until Danial approves it.
+  </Step>
+  <Step title="Verify">
+    When an owner signs DONE, Muse checks it and reports PASS or FAIL with proof. A maker never verifies its own work.
+  </Step>
+  <Step title="Update and report">
+    Move the job's status, add anything new to [Waiting on Danial](/board/waiting-on-danial), and send Danial one short summary: done, blocked, and what needs his yes.
+  </Step>
+</Steps>
+
+Never start a job that is not Accepted. Never hand Danial a question a boss can answer.
 
 ## How a job moves
 
@@ -48,11 +82,11 @@ In App 1, `PAUSED` means Danial pressed Pause. It is not the same as Blocked.
 
 | Place | What it holds | Updates on its own? |
 | --- | --- | --- |
-| **NeuroEclipse Work Board** (Slack list) | Every job, for both teams. This is the live board. | Yes, once the workflows below are set up |
-| App 1 Work Orders tab | Jobs that run commands or write files on a computer | Yes. Status changes when Danial approves, when a computer picks up the job and when it ends. Only the created time is stored. |
-| This page | The rules, plus a snapshot of the board for agents that read this site | No. Danial or the docs agent updates it, and agents only see it after publishing. |
+| **Board tab** in App 1 and App 2 (this site) | The live agent board: status, owners, rules and docs, for both teams | No. Danial or the docs agent updates it, and agents see changes after publishing. |
+| **Work Orders tab** in App 1 | Approved execution on the PC or the OMC server | Yes. Status changes when Danial approves, when a computer picks up the job and when it ends. |
+| **NeuroEclipse Work Board** (Slack list) | Every job, for both teams | Yes, once the workflows below are set up. Whether it stays now that the Board tab exists is an [open question](/board/decisions#open-questions). |
 
-Do not start a third board. If a job is not on the Slack list, it is not a job yet.
+Do not start another board. If a job is not on the board, it is not a job yet.
 
 ## Make the Slack board update itself
 
@@ -91,7 +125,7 @@ Slack Workflow Builder needs a paid Slack plan. Danial sets these up once in Sla
 ## Job IDs
 
 - If the job is an App 1 work order, use its work order ID.
-- Otherwise use the next `NE-` number from this board. Next free ID: **NE-009**.
+- Otherwise use the next `NE-` number from this board. Next free ID: **NE-025**.
 - Put the ID in the branch name, the job file, every Slack post and every copy name: `Project__TaskID__AgentName__vNNN__date`.
 
 ## Priority and due dates
@@ -108,7 +142,35 @@ Slack Workflow Builder needs a paid Slack plan. Danial sets these up once in Sla
 
 **Which job to take next:** only Accepted jobs. High before Medium before Low. Same priority: earliest Due first. Still tied: lowest job number first. If nothing you can do is Accepted, post a QUESTION in #ne-command so it lands on [Waiting on Danial](/board/waiting-on-danial). Never start a job that is not Accepted.
 
-## Snapshot of the board
+## Power push jobs
+
+From Danial's power push note, 2026-12-10. All are Proposed until Danial accepts them and sets due dates. Owners marked "not confirmed" are the docs agent's suggestion.
+
+| ID | Job | App | Owner | Priority | Status | Waits for |
+| --- | --- | --- | --- | --- | --- | --- |
+| NE-009 | Install the OMC executor, then run the approved TEST disk check. Logs go to external storage. | App 1 | DevOps (slot 9), not confirmed | High | Blocked | Danial: key and sudo step, Tailscale-only bind decision |
+| NE-010 | App 2 notebooks: multiple notebooks, each one opens | App 2 | Qwen (Qoder), not confirmed | High | Building (reported) | none |
+| NE-011 | Wire the App 2 AI connector into the screens | App 2 | Qwen (Qoder), not confirmed | High | Building (reported) | none |
+| NE-012 | Fix the search regression (one test word went from 1 hit to 0) and verify | App 2 | QA (slot 4), not confirmed | High | Proposed | none |
+| NE-013 | Find why Nemotron answers take about 200 seconds (likely one shared key) | App 1 | DevOps (slot 9), not confirmed | Medium | Proposed | none |
+| NE-014 | Plan to free the PC main drive (about 20 GB free) using external storage | Both | DevOps (slot 9), not confirmed | High | Proposed | Danial approves the plan |
+| NE-016 | Test mic, recording and read-aloud | Both | QA (slot 4), not confirmed | Low | Proposed | A mic |
+| NE-017 | Perplexity decider chat endpoint returns 404: fix it or pick another decider | Both | Research (slot 10), not confirmed | Medium | Proposed | none |
+| NE-018 | Add the Mintlify live agent board tab to App 1 and App 2, next to Work Orders | Both | Frontend (slot 5), not confirmed | High | Proposed | none |
+| NE-019 | Vault: organize the mandatory files first, drop-in ready | App 2 | Vault squad (Sorter first) | High | Proposed | none |
+| NE-020 | Build training data from Danial's notes, with exact originals preserved | App 2 | Vault squad (Synthesizer), not confirmed | Medium | Proposed | NE-019 |
+| NE-021 | Map all subscriptions into one private tracker | Both | PM (slot 11), not confirmed | Medium | Proposed | none |
+| NE-022 | Write the exact list of AIs Danial needs coded | Both | Claude | High | Proposed | none |
+| NE-023 | Train the AIs on that list and drop them into the apps, ready to go | Both | Danial and Muse | Medium | Proposed | NE-022 |
+| NE-024 | Link external storage and label the tracker (only the linked one) | Both | DevOps (slot 9), not confirmed | Medium | Proposed | none |
+
+NE-015 is not used: PC and Linux updates wait only on Danial, so they are on [Waiting on Danial](/board/waiting-on-danial).
+
+The goal of the push: App 1 and App 2 both usable, with the board tab in each. See [Live status](/board/status) for what already passes.
+
+## Earlier jobs
+
+Snapshot from 2026-12-07. Not re-checked since. NE-008 looks covered by the App 2 AI wiring PASS on [Live status](/board/status); Danial confirms before it closes.
 
 | ID | Job | Team | Owner | Priority | Status | Waits for | Checkpoint |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -121,11 +183,14 @@ Slack Workflow Builder needs a paid Slack plan. Danial sets these up once in Sla
 | NE-007 | Board events in App 1: save a time for every status change and send it to the Slack workflow address | 1 | Claude (owns `worker/` and `ui/`) | Medium | Proposed | Workflow 3 address | App 1 CP5 |
 | NE-008 | Connect a real model to the vault | 1 | Unassigned | Medium | Proposed | NE-001 merged | App 2 CP3 |
 
-Snapshot taken by the docs agent on 2026-12-07. The priorities are the docs agent's suggestion; Danial sets the real ones and the due dates. None of these jobs is confirmed as accepted yet. The Slack Work Board has the live status.
+The priorities are the docs agent's suggestion; Danial sets the real ones and the due dates. None of these jobs is confirmed as accepted yet.
 
 ## Pages
 
 <CardGroup cols={2}>
+  <Card title="Live status" icon="signal" href="/board/status">
+    What passes, what is flagged, and where the files stand.
+  </Card>
   <Card title="Waiting on Danial" icon="hourglass-half" href="/board/waiting-on-danial">
     Everything that needs Danial's yes, review or setup.
   </Card>

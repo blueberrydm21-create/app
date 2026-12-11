@@ -40,6 +40,7 @@
         "group": "Project board",
         "pages": [
           "board/index",
+          "board/status",
           "board/waiting-on-danial",
           "board/mind-map",
           "board/decisions",
