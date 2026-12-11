@@ -1,0 +1,146 @@
+---
+title: "App 2 automation"
+sidebarTitle: "App 2 automation"
+description: "Automations that help App 2 (the vault) right now: a start check on every pull request, and feeding the vault from a folder with the built-in bulk and watch commands."
+keywords:
+  - "app 2"
+  - "vault"
+  - "automation"
+  - "ci"
+  - "github actions"
+  - "bulk"
+  - "watch"
+  - "intake"
+  - "NE-001"
+  - "NE-006"
+---
+
+<Warning>
+  Every rule in [Company rules](/company-rules) applies to automations too. They read copies only, never delete, never touch originals and never go behind a tunnel. Danial says yes before any automation is turned on.
+</Warning>
+
+App 2's main problem right now is that the vault can fail to start, and when it does start, getting files into it is slow by hand. Two automations help with that. Both come from the vault code at commit `b30e933`. **NOT TESTED**: nobody has run them against the real vault yet.
+
+| Automation | What it fixes | Runs where | Job |
+| --- | --- | --- | --- |
+| Start check | Catches a broken start before a pull request is merged | GitHub, on every pull request | NE-006 (with NE-001) |
+| Folder intake | Uploads every file from one folder into the vault, and keeps it up to date | Danial's PC | None yet |
+
+## Start check on every pull request
+
+The vault fails to start when any import inside the new `ingest` package fails (see [Why it is broken](/app-2#why-it-is-broken)). This check imports the app the same way `serve` does, then runs the test suite from `TESTING.md`. If either fails, the pull request shows a red X and must not be merged.
+
+Add this file to the `akron-vault` repo as `.github/workflows/vault-check.yml`, in its own branch and pull request:
+
+```yaml .github/workflows/vault-check.yml
+name: vault-check
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: python -m pip install -r requirements-test.txt
+      - name: App loads (same imports as serve)
+        run: python -c "import neuroeclipse_vault.api"
+      - name: Tests
+        run: python -m unittest discover -s tests -v
+```
+
+- The check only reads the code. It has no secrets and cannot push or merge.
+- Windows is included because Danial runs the vault on Windows.
+- The OCR test is skipped when Tesseract is missing. That is expected.
+- Expect some tests to fail at first. `tests/test_vault.py` still patches the old `akron.pool` name. Fix the tests in their own pull request; never delete them to make the check pass.
+- If the repo is private, the checks use GitHub Actions minutes. Ask Danial first (R-08).
+
+## Folder intake (bulk and watch)
+
+The vault already has two built-in commands that upload a whole folder. You do not need a new script.
+
+| Command | What it does |
+| --- | --- |
+| `bulk` | Uploads every file in the folder once, then stops |
+| `watch` | Does the same, then checks the folder again every few seconds (`--interval`, default 10, minimum 2) |
+
+How they behave:
+
+- They only **read** the folder. Source files are never changed, moved or deleted.
+- They remember finished files in `intake-ledger.sqlite3` inside the data folder. A stopped run picks up where it left off, and unchanged files are skipped.
+- A changed file is uploaded as a **new version** of the same document. Older versions stay.
+- A file removed from the folder stays in the vault. Nothing is deleted.
+- Shortcuts, symbolic links and junctions are skipped.
+- The folder must not be inside the vault data folder, and the data folder must not be inside it.
+- Every file lands in the vault's **Inbox** notebook, marked `restricted`. There is no notebook option, and files cannot be moved between notebooks later. See the note under [Company notes](/company-notes#the-layout).
+
+<Warning>
+  Point intake at a **copy** folder, never at the originals (R-04). Put only files that belong in that vault in it. Personal and family files never go into the company vault.
+</Warning>
+
+### Set it up (Danial only)
+
+The vault must be running (`serve`) in another PowerShell window. These steps need the owner token, so only Danial runs them.
+
+<Steps>
+  <Step title="Make an intake login">
+    Give intake its own login instead of using the owner token. It can only upload to the vaults you allow.
+
+    ```powershell
+    $api = "http://127.0.0.1:8765/api/v1"
+    $h = @{ Authorization = "Bearer " + (Read-Host "Owner token") }
+    Invoke-RestMethod "$api/vaults" -Headers $h
+    $bot = Invoke-RestMethod "$api/principals" -Method Post -Headers $h -ContentType "application/json" -Body '{"name":"Folder intake","role":"integration"}'
+    $bot
+    ```
+
+    The second line lists your vaults. Note the `id` of the vault you want. The last line shows the intake login's `id` and `token`. The token is shown only once: save it privately and never paste it into chat, Slack, git or these docs.
+  </Step>
+  <Step title="Allow it to upload to one vault">
+    Replace `<vault-id>` with the vault's `id`.
+
+    ```powershell
+    Invoke-RestMethod "$api/vaults/<vault-id>/intake/$($bot.id)" -Method Put -Headers $h -ContentType "application/json" -Body '{"enabled":true}'
+    ```
+
+    To turn it off later, send the same line with `false`.
+  </Step>
+  <Step title="Test with a few files">
+    Make a copy folder with 2 or 3 small files. In the `akron-vault` folder, run:
+
+    ```powershell
+    .\.venv\Scripts\python.exe -m neuroeclipse_vault --data .\neuroeclipse-data bulk --folder <copy-folder> --vault <vault-id>
+    ```
+
+    It asks for a token. Paste the **intake** token. It prints `Versions ingested:` and a count. Check the files in the vault's Inbox, and run `GET /api/v1/versions/{version}/verify` on one of them.
+  </Step>
+  <Step title="Leave it watching">
+    When the test looks right, run the same line with `watch` instead of `bulk`, and leave the window open:
+
+    ```powershell
+    .\.venv\Scripts\python.exe -m neuroeclipse_vault --data .\neuroeclipse-data watch --folder <copy-folder> --vault <vault-id> --interval 60
+    ```
+
+    Anything new or changed in the copy folder is uploaded within a minute. Close the window to stop it.
+  </Step>
+</Steps>
+
+## What stays manual
+
+Automations move files and run checks. They never decide.
+
+- Danial accepts jobs and merges pull requests. Agents never call `/decide`.
+- Danial sets tags and approves notebooks. Agents only suggest.
+- Anything set aside for removal waits for Danial's yes (R-05).
+- Nothing that leaves the PC or costs money starts without asking (R-08).

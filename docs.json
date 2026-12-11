@@ -24,6 +24,7 @@
         "pages": [
           "app-1",
           "app-2",
+          "app-2-automation",
           "old-phone-app"
         ]
       },
@@ -32,6 +33,7 @@
         "pages": [
           "teams",
           "vault-processing",
+          "company-notes",
           "build-prompts",
           "ide-agents"
         ]
@@ -40,6 +42,7 @@
         "group": "Project board",
         "pages": [
           "board/index",
+          "board/power-push",
           "board/waiting-on-danial",
           "board/mind-map",
           "board/decisions",

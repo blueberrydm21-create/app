@@ -1,0 +1,183 @@
+---
+title: "Power push: App 2 screens"
+sidebarTitle: "Power push"
+description: "The jobs that make the App 2 screen work: Organization, company upload, Placement policy and the 4 AI screens. The screen map, who does each step and what done means."
+keywords:
+  - "power push"
+  - "app 2 screens"
+  - "organization panel"
+  - "routing"
+  - "dead click"
+  - "placement policy"
+  - "company upload"
+  - "screen map"
+---
+
+The next push makes the App 2 screen work. Today the live screen has no Organization panel and no AI screens, the company upload buttons do nothing, and Placement policy fails. The jobs below fix it, in order. The goal: 4 AI screens that can read and file, plus an Organization screen that uploads.
+
+<Warning>
+  [Company rules](/company-rules) apply. One agent works in `static/` at a time. Copies only, no deletes, one branch and one pull request per job. Only Danial accepts jobs and merges.
+</Warning>
+
+## What is broken
+
+| Problem on the live screen | Likely cause | Fixed by |
+| --- | --- | --- |
+| No Organization panel | `organization.js` is not where the screen loads its files from, and no menu item points to it | NE-016, NE-017 |
+| Company upload file and folder do nothing when clicked | The scripts may not load at all (see below), or the buttons are not connected | NE-016, NE-018 |
+| Vault menu links go nowhere | Menu links, address parts and screen ids do not match, and no code switches screens | NE-017 |
+| Placement policy shows "Vault request failed" (error 500) | A server error. Cause UNKNOWN until the error text is sent. | NE-015, NE-019 |
+| No mini agents or headless workers | There is no code for them on GitHub | NE-021 |
+| Mistral crew branch not available | The branch is not on GitHub | NE-014, NE-020 |
+
+### What the GitHub copy shows
+
+Checked on `akron-vault`, branch `main`, commit `b30e933`. It is the only branch.
+
+- There is no `organization.js`, no "Vault request failed" message and no Mistral crew branch. The live App 2 runs code that is not on GitHub. That is why NE-014 comes first.
+- The screen is served at `/app/`, but `index.html` loads `/app.js`, `/app.css`, `/hash.js` and `/research.js` from the site root. Nothing is served there, so the scripts may never load. NOT TESTED.
+- `tests/browser_smoke.py` still uses the old `akron` package name and opens the site root, not `/app/`.
+- Only Danial's owner login, or an intake login he has allowed, can upload. The 4 AI logins can read. Only the Librarian can file (add tags), one document at a time, after Danial allows it.
+- The AIs give simulated answers until NE-008 connects a real model. See [lessons](/board/lessons).
+
+<Note>
+  Under the current code the AIs cannot upload. On every screen, uploads use Danial's owner login or the intake login. Letting an AI upload would be a rule change, so it is a question on [Waiting on Danial](/board/waiting-on-danial).
+</Note>
+
+## The screen map
+
+Every job that touches the screen follows this map exactly. A menu item, its address part and its screen id always match. Changing the map means changing this page, with Danial's yes.
+
+| Menu item | Address | Screen id | What it does | Vault requests | Login |
+| --- | --- | --- | --- | --- | --- |
+| Library | `#library` | `library` | Search, read and upload documents | The existing `/api/v1` calls | Any |
+| Organization | `#organization` | `organization-view` | Pick the company vault, make notebooks, upload files or a folder, set Placement policy | `POST /api/v1/vaults/{vault}/notebooks`, `POST /api/v1/vaults/{vault}/uploads`, `GET` and `PUT /api/v1/vaults/{vault}/policy` | Owner. Upload also works with the intake login. |
+| Notebook AI | `#notebook-ai` | `notebook-ai-view` | Search and cite inside one notebook | `POST /api/v2/agents/run`, tools `search`, `cite` | Notebook AI |
+| Vault AI | `#vault-ai` | `vault-ai-view` | Search, cite and timeline across the vault | `POST /api/v2/agents/run`, tools `search`, `cite`, `timeline` | Vault AI |
+| Knowledge Architect | `#architect` | `architect-view` | Related documents, graph, cite | `POST /api/v2/agents/run`, tools `related`, `graph`, `cite` | Knowledge Architect |
+| Librarian | `#librarian` | `librarian-view` | Inspect, find duplicates, search, cite, file with tags | `POST /api/v2/agents/run`, tools `inspect`, `duplicates`, `search`, `cite`, `organize` | Librarian, with Danial's grant for each document |
+| Storage pool | `#pool` | `pool-view` | Storage accounts and health | The existing `/api/v1/pool` calls | Owner |
+
+Rules for the screen code:
+
+- One function opens a screen by its id and hides the others.
+- It runs when a menu item is clicked, when the address part changes and when the page loads. Reload and the browser Back button must both work.
+- An unknown address part opens Library.
+- Every button shows the server's message when something fails. No silent clicks.
+- Each AI screen signs in with that AI's own login, made by Danial in NE-010. The login is kept only while the page is open, never saved.
+- While the model is `local-simulation`, every AI answer is labeled "Simulated answer".
+
+## The jobs
+
+| ID | Job | Owner | Priority | Waits for | Files it may touch |
+| --- | --- | --- | --- | --- | --- |
+| NE-014 | [Put the live App 2 code and the Mistral crew branch on GitHub](#ne-014-put-the-live-code-on-github) | Danial | High | none | none, GitHub only |
+| NE-015 | [Send the error text for the dead clicks and Placement policy](#ne-015-send-the-errors) | Danial | High | none | none |
+| NE-016 | [Make the screen load its files and add `organization.js`](#ne-016-make-the-screen-load-its-files) | Kilo lead | High | NE-014 | `static/`, `static/www/` |
+| NE-017 | [Build the screen map and the 4 AI screens](#ne-017-build-the-screen-map) | Kilo lead | Medium | NE-016 merged | `static/`, `static/www/` |
+| NE-018 | [Make the company upload buttons work](#ne-018-make-the-upload-buttons-work) | Kilo lead | Medium | NE-016 merged | `static/`, `static/www/` |
+| NE-019 | [Fix the Placement policy error](#ne-019-fix-the-placement-policy-error) | Qoder lead | Medium | NE-014, NE-015 | `api.py`, `pool.py`, `tests/` |
+| NE-020 | [Show the Mistral crew](#ne-020-show-the-mistral-crew) | Unassigned | Low | NE-014, and Danial says what it is | UNKNOWN |
+| NE-021 | [Mini agents and headless workers](#ne-021-mini-agents-and-headless-workers) | Unassigned | Low | NE-008, and Danial says what they are | UNKNOWN |
+| NE-022 | [Click through every screen](#ne-022-click-through-every-screen) | Copilot lead | Medium | NE-017, NE-018 and NE-019 pull requests | `tests/` |
+
+Owners and priorities are the docs agent's suggestion. Danial sets the real ones and the due dates in the Slack Work Board. The Slot 1 Coordinator can give the `static/` jobs to another lead, as long as only one agent works in `static/` at a time.
+
+```mermaid
+flowchart LR
+  A[NE-014 code on GitHub] --> C[NE-016 files load]
+  B[NE-015 error text] --> F[NE-019 Placement policy]
+  A --> F
+  C --> D[NE-017 screen map]
+  C --> E[NE-018 upload buttons]
+  D --> G[NE-022 click-through check]
+  E --> G
+  F --> G
+  G --> H[App 2 CP5 Screens work]
+  A --> I[NE-020 Mistral crew]
+  J[NE-008 real model] --> K[NE-021 mini agents]
+```
+
+The push is done when [App 2 checkpoint CP5](/board/checkpoints#app-2-vault) passes.
+
+### NE-014: put the live code on GitHub
+
+Danial only. Nobody can fix code they cannot see.
+
+1. Open the folder the live App 2 runs from.
+2. Make a new branch, for example `danial/live-app-2`. Never push over `main`.
+3. Leave out the data folder (`neuroeclipse-data`), `.env` files, tokens and anything personal or family.
+4. Push the branch to `blueberrydm21-create/akron-vault`. Push the Mistral crew branch the same way.
+5. Post both branch names in #ne-command with `job: NE-014`.
+
+If the live folder is not a git copy of `akron-vault`, ask the Kilo lead to do this with you.
+
+### NE-015: send the errors
+
+Danial only.
+
+1. Open App 2 in the browser and press **F12**, then open the **Console** tab.
+2. Click **Upload files** and **Upload folder** for a company vault. Copy any red lines.
+3. Click **Placement policy**. Copy the error text from the window where `serve` is running.
+4. Remove any token, key or personal detail. Post both in #ne-command with `job: NE-015`.
+
+### NE-016: make the screen load its files
+
+- Fix the file paths in `index.html` so they work under `/app/`, in both `static/` and `static/www/`.
+- Copy `organization.js` into `static/` and `static/www/`, and load it in `index.html`. Leave the old copy where it is and list it in the report. Danial decides what happens to it ([R-05](/company-rules#r-05-set-aside-dont-remove)).
+- Done means: `http://127.0.0.1:8765/app/` opens, the browser console shows no "not found" errors, and login works.
+
+### NE-017: build the screen map
+
+- Build the menu, the screens and the screen code exactly as in [the screen map](#the-screen-map).
+- Done means: every menu item opens its own screen, the address part matches, reload and Back work, and the console shows no errors.
+
+### NE-018: make the upload buttons work
+
+- Connect **Upload files** and **Upload folder** on the Organization screen to the existing upload code in `app.js`.
+- A company vault and a notebook must be picked first. Send the notebook with the upload; the upload request already accepts `notebook`.
+- Use test files only, never originals.
+- Done means: 2 test files from each button land in the chosen notebook, and `GET /api/v1/versions/{version}/verify` passes for each one.
+
+### NE-019: fix the Placement policy error
+
+- Use the error text from NE-015 to find the cause.
+- Add a test that fails before the fix and passes after it. Never remove a test.
+- Bad values get a clear message (422 or 409), never a 500. The screen showing that message is part of NE-017.
+- Done means: Placement policy opens and saves for a company vault, and the new test passes.
+
+### NE-020: show the Mistral crew
+
+- After NE-014, the Slot 1 Coordinator reads the Mistral crew branch and posts a one-paragraph summary in #ne-command: what it does, which files and which models.
+- Danial says what the screen should show. Then this job gets files, an owner and a done line on this page.
+- No paid model calls without Danial's yes ([R-08](/company-rules#r-08-ask-before-anything-leaves-or-costs-money)).
+
+### NE-021: mini agents and headless workers
+
+- Danial first says what they should do.
+- They run only on Danial's PC, each with its own login, never behind a tunnel, with memory use kept under 75% ([R-09](/company-rules#r-09-spend-and-run-carefully)).
+- Real answers need NE-008.
+
+### NE-022: click through every screen
+
+- Make a new test from a copy of `tests/browser_smoke.py` that uses `neuroeclipse_vault` and opens `/app/`. Keep the old test.
+- The test clicks every menu item in the screen map, uploads 2 test files, saves Placement policy and fails on any console error.
+- Run it on Windows and paste the real output in the report.
+- The Copilot lead checks the work. The agent that built a fix never checks it ([R-12](/company-rules#r-12-prove-it)).
+
+## Prompt for the agent
+
+Paste this to the agent taking one of these jobs. Fill in the job ID and your name.
+
+```text
+You are <your name>, taking job <NE-0xx> for NeuroEclipse.
+Read first: Company rules, Agent rules and the Power push page:
+https://neuro-eclipse-research.mintlify.dev/docs/board/power-push
+Repo: blueberrydm21-create/akron-vault. Start from the branch Danial named in NE-014.
+Work only in your own branch <tool>/<NE-0xx>. Touch only the files listed for your job.
+Follow the screen map exactly. Do not change it.
+Never delete, move or overwrite a file. Copy first.
+No keys, tokens or passwords in code, logs, chat or the report.
+Sign TAKEN, check in, sign DONE, file the task report with real test output,
+then open one pull request. Never merge it yourself.
+```

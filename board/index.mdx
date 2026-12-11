@@ -91,7 +91,7 @@ Slack Workflow Builder needs a paid Slack plan. Danial sets these up once in Sla
 ## Job IDs
 
 - If the job is an App 1 work order, use its work order ID.
-- Otherwise use the next `NE-` number from this board. Next free ID: **NE-009**.
+- Otherwise use the next `NE-` number from this board. Next free ID: **NE-023**.
 - Put the ID in the branch name, the job file, every Slack post and every copy name: `Project__TaskID__AgentName__vNNN__date`.
 
 ## Priority and due dates
@@ -110,6 +110,8 @@ Slack Workflow Builder needs a paid Slack plan. Danial sets these up once in Sla
 
 ## Snapshot of the board
 
+{/* Start here (index.mdx) shows a copy of this table and note. When you update one, update both. */}
+
 | ID | Job | Team | Owner | Priority | Status | Waits for | Checkpoint |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | NE-001 | [Fix the vault so it starts](/build-prompts#team-1-fix-the-vault-so-it-starts) | 1 | Kilo lead | High | Proposed | none | [App 2 CP1](/board/checkpoints#app-2-vault) |
@@ -117,15 +119,32 @@ Slack Workflow Builder needs a paid Slack plan. Danial sets these up once in Sla
 | NE-003 | [Check the Linux worker (Lane 3)](/build-prompts#team-1-check-the-linux-worker-lane-3) | 1 | Codex | Medium | Proposed | none | [App 1 CP3](/board/checkpoints#app-1-dev-hq) |
 | NE-004 | [Librarian, first pass](/build-prompts#team-2-librarian-first-pass) | 2 | Librarian | Low | Proposed | NE-001, NE-002, NE-008 | App 2 CP4 |
 | NE-005 | Review and test pull requests | 1 | Copilot lead | Medium | Proposed | NE-001 pull request | none |
-| NE-006 | CI checks and pipeline setup | 1 | GitLab Duo lead | Low | Proposed | none | none |
+| NE-006 | [CI checks and pipeline setup](/app-2-automation#start-check-on-every-pull-request) | 1 | GitLab Duo lead | Low | Proposed | none | none |
 | NE-007 | Board events in App 1: save a time for every status change and send it to the Slack workflow address | 1 | Claude (owns `worker/` and `ui/`) | Medium | Proposed | Workflow 3 address | App 1 CP5 |
 | NE-008 | Connect a real model to the vault | 1 | Unassigned | Medium | Proposed | NE-001 merged | App 2 CP3 |
+| NE-009 | [Inventory the company notes](/company-notes#the-jobs) | 2 | Docs agent | Medium | Proposed | none | none |
+| NE-010 | Make the company vault, notebooks and AI logins | 2 | Danial | Medium | Proposed | NE-001 merged, NE-009 list approved | none |
+| NE-011 | Export and upload the first 20 company notes | 2 | Team 2 boss | Medium | Proposed | NE-002 merged, NE-010 | none |
+| NE-012 | Librarian: sort and flag the company notes | 2 | Librarian | Low | Proposed | NE-008 merged, NE-011 | none |
+| NE-013 | Links and summaries for the company notes | 2 | Knowledge Architect, Notebook AI | Low | Proposed | NE-012 reviewed | none |
+| NE-014 | [Put the live App 2 code and the Mistral crew branch on GitHub](/board/power-push#ne-014-put-the-live-code-on-github) | 1 | Danial | High | Proposed | none | App 2 CP5 |
+| NE-015 | [Send the error text for the dead clicks and Placement policy](/board/power-push#ne-015-send-the-errors) | 1 | Danial | High | Proposed | none | App 2 CP5 |
+| NE-016 | [Make the App 2 screen load its files and add `organization.js`](/board/power-push#ne-016-make-the-screen-load-its-files) | 1 | Kilo lead | High | Proposed | NE-014 | App 2 CP5 |
+| NE-017 | [Build the screen map and the 4 AI screens](/board/power-push#ne-017-build-the-screen-map) | 1 | Kilo lead | Medium | Proposed | NE-016 merged | App 2 CP5 |
+| NE-018 | [Make the company upload buttons work](/board/power-push#ne-018-make-the-upload-buttons-work) | 1 | Kilo lead | Medium | Proposed | NE-016 merged | App 2 CP5 |
+| NE-019 | [Fix the Placement policy error](/board/power-push#ne-019-fix-the-placement-policy-error) | 1 | Qoder lead | Medium | Proposed | NE-014, NE-015 | App 2 CP5 |
+| NE-020 | [Show the Mistral crew](/board/power-push#ne-020-show-the-mistral-crew) | 1 | Unassigned | Low | Proposed | NE-014, Danial's answer | none |
+| NE-021 | [Mini agents and headless workers](/board/power-push#ne-021-mini-agents-and-headless-workers) | 2 | Unassigned | Low | Proposed | NE-008, Danial's answer | none |
+| NE-022 | [Click through every App 2 screen](/board/power-push#ne-022-click-through-every-screen) | 1 | Copilot lead | Medium | Proposed | NE-017, NE-018, NE-019 pull requests | App 2 CP5 |
 
-Snapshot taken by the docs agent on 2026-12-07. The priorities are the docs agent's suggestion; Danial sets the real ones and the due dates. None of these jobs is confirmed as accepted yet. The Slack Work Board has the live status.
+NE-014 to NE-022 are the [power push](/board/power-push). Snapshot taken by the docs agent on 2026-12-07, updated 2026-12-10. The priorities are the docs agent's suggestion; Danial sets the real ones and the due dates. None of these jobs is confirmed as accepted yet. The Slack Work Board has the live status.
 
 ## Pages
 
 <CardGroup cols={2}>
+  <Card title="Power push" icon="bolt" href="/board/power-push">
+    The jobs that make the App 2 screens work.
+  </Card>
   <Card title="Waiting on Danial" icon="hourglass-half" href="/board/waiting-on-danial">
     Everything that needs Danial's yes, review or setup.
   </Card>

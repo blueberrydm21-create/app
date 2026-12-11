@@ -1,0 +1,122 @@
+---
+title: "Company notes in App 2"
+sidebarTitle: "Company notes"
+description: "How the App 2 vault AIs organize Danial's company notes: the company vault, notebooks, tags, how to downsize without deleting, and jobs NE-009 to NE-013."
+keywords:
+  - "company notes"
+  - "app 2"
+  - "vault"
+  - "notebooks"
+  - "tags"
+  - "organize"
+  - "librarian"
+  - "NE-009"
+---
+
+<Warning>
+  Company notes only. Personal and family files never go in the company vault. Every rule in [Company rules](/company-rules) applies: copies only, nothing deleted, Danial decides.
+</Warning>
+
+This is the plan for getting Danial's company notes into App 2 and sorted. The jobs are on the [board](/board#snapshot-of-the-board) as NE-009 to NE-013. All of them are Proposed until Danial accepts them.
+
+## Before any of this
+
+The vault AIs are not useful until these jobs are merged:
+
+- NE-001: the vault starts.
+- NE-002: the folder import routes need a login.
+- NE-008: a real model is connected. Until then the AIs give fake answers.
+
+NE-009 (the inventory) can start now. It does not touch the vault.
+
+## The layout
+
+One vault for the company, kept apart from personal files.
+
+| Setting | Value |
+| --- | --- |
+| Vault name | NeuroEclipse Company |
+| Vault kind | `company` |
+| AI logins | Created with domain `company`. The vault's default is `personal`, and a personal AI cannot see a company vault. |
+
+Notebooks (suggested; Danial approves the list in NE-009):
+
+| Notebook | What goes in it |
+| --- | --- |
+| Inbox | Anything not sorted yet. The vault makes this one on its own. |
+| Rules and decisions | Rules, decision notes, approvals |
+| Apps and builds | App 1, App 2, the old phone app, build notes and handoffs |
+| Agents and tools | Agent lists, prompts, IDE setups, tool notes |
+| Plans and ideas | Roadmaps, ideas, to-do lists |
+| Research | Research notes and sources |
+| Admin | Accounts, subscriptions and money notes. Mark these `restricted`. |
+| Old versions | Superseded notes Danial wants kept but out of the way |
+
+<Note>
+  I found no way in the vault code to move a file to another notebook after upload. So the notebook is picked **before** upload, from the inventory. Anything unclear goes to Inbox.
+</Note>
+
+## Tags
+
+Use only these tags, so search stays clean. New tags are a [rule change](/board/waiting-on-danial#what-goes-on-the-list) for Danial.
+
+| Tag group | Tags |
+| --- | --- |
+| Type | `type:rule`, `type:decision`, `type:plan`, `type:how-to`, `type:log`, `type:idea`, `type:research`, `type:list` |
+| App | `app:1`, `app:2`, `app:phone`, `app:none` |
+| Status | `status:current`, `status:old`, `status:draft`, `status:unknown` |
+| Source | `from:notion`, `from:drive`, `from:onedrive`, `from:obsidian`, `from:other` |
+
+Agents **suggest** tags on the review list. Only Danial (the owner login) can set tags in the vault. The Librarian's own organize tool only adds names it finds in a file, and only on files Danial turned organizing on for.
+
+## How to downsize notes
+
+Downsizing never removes anything. It makes the pile easier to use.
+
+- **Exact duplicates** (same fingerprint): list them on the review list with the matching file.
+- **Near duplicates and old drafts**: list them, say which one looks newest and why, and suggest `status:old`.
+- **Many small notes on one topic**: write one new summary note that links to each source note. Upload it as a new file. Never merge or edit the originals.
+- **Big notes**: write a short summary at the top of a new note, with links to the sections.
+
+Danial reviews the list. Only he decides what goes to Old versions.
+
+## The jobs
+
+| ID | Job | Owner | Waits for |
+| --- | --- | --- | --- |
+| NE-009 | [Inventory the company notes](/build-prompts#ne-009-inventory-the-company-notes) | Docs agent | none |
+| NE-010 | Make the company vault, the notebooks and the company AI logins | Danial (needs the owner login) | NE-001 merged, notebook list approved |
+| NE-011 | [Export and upload the first batch](/build-prompts#ne-011-export-and-upload-the-first-batch) | Team 2 boss | NE-002 merged, NE-010 |
+| NE-012 | [Librarian: sort and flag](/build-prompts#ne-012-librarian-sort-and-flag) | Librarian | NE-008 merged, NE-011 |
+| NE-013 | [Links and summaries](/build-prompts#ne-013-links-and-summaries) | Knowledge Architect and Notebook AI | NE-012 reviewed by Danial |
+
+NE-004 (Librarian first pass) is the same kind of work for files that are not company notes.
+
+## The flow
+
+<Steps>
+  <Step title="NE-009: inventory">
+    List where company notes live, how many there are, and their file types. Suggest a notebook and tags for each. Read-only. The list is private and never goes on this site.
+  </Step>
+  <Step title="Danial approves the list">
+    He says yes, no or changes for the notebooks and for which notes count as company notes.
+  </Step>
+  <Step title="NE-010: set up the vault">
+    Danial makes the `company` vault, the notebooks, and the AI logins with domain `company`.
+  </Step>
+  <Step title="NE-011: first batch">
+    Export copies, then upload 20 notes into their approved notebooks. Check every fingerprint. Only after Danial checks the first 20 does the rest go in.
+  </Step>
+  <Step title="NE-012: sort and flag">
+    The Librarian checks each note: right notebook, suggested tags, duplicates, old drafts. Everything goes on the review list.
+  </Step>
+  <Step title="NE-013: links and summaries">
+    The Knowledge Architect links related notes. Notebook AI writes one summary note per notebook, with citations.
+  </Step>
+</Steps>
+
+## File types the vault can read
+
+From the vault code: `.md`, `.txt`, `.csv`, `.json`, `.docx`, `.xlsx`, `.pdf` (up to 64 MB) and images (read with OCR). Export notes as Markdown (`.md`) when the app allows it. The folder import only reads `.md` files.
+
+NOT TESTED with real notes. Mark anything you did not run as NOT TESTED.
