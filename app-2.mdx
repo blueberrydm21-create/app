@@ -41,9 +41,22 @@ The vault already has these AI roles built in (`neuroeclipse_vault/specialists.p
 | Notebook AI | Search one assigned notebook and cite from it |
 | Trainer | Separate login that can only read training material |
 
-<Warning>
-  The only AI model connected right now is `local-simulation`. It gives fake, fixed answers. No real AI is wired in yet.
-</Warning>
+## Vault AI squad (2026-12-10)
+
+Danial renamed App 2 to **NeuroEclipse Vault** ([D-015](/board/decisions)): castle and library, living brain, never-hallucinating memory, memory packs, notebooks, mind map and smart links. The vault backend handles documents, memory, search, the Company vault, citations and provenance.
+
+| AI | Model | Job |
+| --- | --- | --- |
+| Sorter | Bolt | Sort and file documents |
+| Smart-Linker | Embed + Rerank | Smart links, backlinks, find related |
+| Color-Coder | Bolt | Tags, callouts, color routing |
+| Synthesizer | Mistral Large 4 | Combine exact sections. Summaries stay separate. Originals stay master. |
+
+Also wired and tested: Inkling 2 Mini, Inkling Small, MiniMax, Nemotron Embed 8B and 1B, Rerank 8B, and Parse through a Super VL fallback. The Perplexity decider is listed but its chat endpoint returns 404, so it cannot be called. How these four relate to the code roles above is an [open question](/board/decisions#open-questions).
+
+<Note>
+  Earlier, the only connected model was `local-simulation`, which gave fake answers. As of 2026-12-10 the App 2 AI wiring passes its tests, except the Perplexity decider. See [Live status](/board/status).
+</Note>
 
 Each AI only sees files Danial grants it, one file at a time. Original file bytes never change; new versions are added instead.
 

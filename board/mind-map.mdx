@@ -18,52 +18,53 @@ Read this before starting any job. If you are lost, find your box on the map and
 ```mermaid
 mindmap
   root((Danial decides))
-    App 1 — dev HQ
-      Team 1 builders
-        Slot 1 Coordinator is boss
-        12 model slots
-        Claude owns worker and ui
-        Codex owns Lane 3 and Lane 4
-      Work Orders queue
-      Linux and Windows workers
-    App 2 — Agent Long-Term Memory Vault
-      Team 2 organizers
-        Librarian is boss
-        Vault AI
-        Knowledge Architect
-        Notebook AI
-        Trainer optional
-      Four fixes before real use
-      Never delete move or overwrite
-    Vault Processing
-      Copies only
-      Originals set aside for review
-    The Board
-      Mind map
-      Decision log
-      Check-in
-    Azure — TBD awaiting Danial confirmation
-    Runner — TBD awaiting Danial confirmation
-    Master — TBD awaiting Danial confirmation
+    App 1: NeuroEclipse Factory
+      12 AI squad
+        Coordinator: Lightning 30B
+        UX: Nano Omni 30B
+        Docs: Bolt E4B
+        QA: GLM 5.3 Flash
+        Frontend: Super VL 120B
+        Architect: Ultra 550B
+        Prompt: Kimi K3.1 Pro
+        Reviewer: Mistral Large 4
+        DevOps: MiniMax M3.1 Flash
+        Research: Inkling 2 Small
+        PM: Step 5 Preview
+        Backend: Laguna XS 2.1
+      Work Orders tab
+      Board tab
+      CLI booth and PC live
+    App 2: NeuroEclipse Vault
+      Vault AI squad
+        Sorter: Bolt
+        Smart-Linker: Embed and Rerank
+        Color-Coder: Bolt
+        Synthesizer: Mistral Large 4
+      Team 2 boss Librarian
+      Work Orders tab
+      Board tab
+      Vault backend: documents memory search citations
+    Outside builders
+      Muse: coordinator and PASS or FAIL checks
+      Claude: main architect and builder
+      Qwen in Qoder: fast builder on App 2
+      Nemotron workers: in-app work polish tests
+      GPT: out
+    OMC Linux server
+      24/7 web mirror browser worker host
+      Files go to external storage
     IDE leads
       Copilot lead
       Kilo lead
       Qoder lead
       GitLab Duo lead
-      Helpers under each lead
-    Where we talk
-      ne-command for Danial
-      ne-agents for hand-offs
-      ne-builds for results
-      ne-alerts for errors
-      Work Board list
+    Azure runner master: TBD
     This docs site
-      Agent rules
-      Project board
+      Board and live status
       Waiting on Danial
       Decision log
-      Lessons
-      Build prompts
+      Rules and prompts
 ```
 
 Azure, runner and master are open items. Nothing concrete about them is recorded in the repo yet, so they stay TBD until Danial confirms. See [D-012 to D-014](/board/decisions).
@@ -77,8 +78,21 @@ Use the zoom and full screen buttons on the map to read it on a phone.
 | `worker/` or `ui/` in App 1 | Claude. Do not edit; ask. | Lane thread in #ne-agents |
 | `sandbox-worker/` (Lane 3) | Codex | Lane 3 thread |
 | `src-tauri/` or build workflows (Lane 4) | Codex | Lane 4 thread |
-| Vault code in App 2 | Slot 1 Coordinator, who gives it to an IDE lead | #ne-agents |
-| Vault files: tags, duplicates, summaries | Librarian | #ne-agents |
+| Vault code in App 2 | Qwen in Qoder (App 2 builder right now) | #ne-agents |
+| Vault files: sorting and filing | Sorter | #ne-agents |
+| Vault links: smart links, backlinks, related files | Smart-Linker | #ne-agents |
+| Vault tags, callouts, color routing | Color-Coder | #ne-agents |
+| Vault summaries and combined sections (originals stay master) | Synthesizer | #ne-agents |
+| Screens and flow | UX (slot 2), then Frontend (slot 5) | Lane thread |
+| System design | Architect (slot 6), with Claude | Lane thread |
+| Prompts and agent instructions | Prompt (slot 7) | Lane thread |
+| Tests and bugs | QA (slot 4) | #ne-builds |
+| Servers, deploy checks, OMC | DevOps (slot 9). Anything that runs goes in as a work order. | #ne-builds |
+| Research | Research (slot 10) | Lane thread |
+| Plans and tracking | PM (slot 11) | Lane thread |
+| Backend code, APIs, data | Backend (slot 12) | Lane thread |
+| Checking a finished job | Muse: PASS or FAIL with proof | #ne-builds |
+| Anything for GPT | Nobody. GPT is out ([D-017](/board/decisions)). | none |
 | Pull request review and tests | Copilot lead | #ne-builds |
 | CI and pipelines | GitLab Duo lead | #ne-builds |
 | Keys, spending, publishing, accepting a job | Danial only | #ne-command |
@@ -107,4 +121,4 @@ Post it in #ne-agents. Then:
 2. If the map changed, the docs agent updates this page when Danial asks.
 3. Every agent touched by a decision gets it through its boss, not from the session.
 
-Last updated: 2026-12-09.
+Last updated: 2026-12-11, from Danial's power push note (2026-12-10).

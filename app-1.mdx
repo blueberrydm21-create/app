@@ -1,5 +1,5 @@
 ---
-title: "App 1: NeuroEclipse v2 dev HQ"
+title: "App 1: NeuroEclipse Factory"
 sidebarTitle: "App 1"
 description: "App 1 is the NeuroEclipse v2 dev HQ in the neuroeclipse-v2 repo: 12 AI slots on NVIDIA hosted models (Nemotron first) for infrastructure and app building."
 keywords:
@@ -12,7 +12,9 @@ keywords:
   - "team 1"
 ---
 
-App 1 is Danial's private dev HQ. Its 12 AI slots plan and build the infrastructure and the other planned apps. Danial says it is up and still a work in progress.
+App 1 is **NeuroEclipse Factory** ([D-015](/board/decisions)), Danial's private dev HQ in the `neuroeclipse-v2` repo. It is a live WhatsApp-style AI workspace: 24/7 agents, profiles, rooms, the squad, a CLI booth, PC live, work orders and approvals. Its 12 AIs plan and build the infrastructure and the other planned apps. It is still a work in progress; see [Live status](/board/status) for what passes.
+
+App 1 has two tabs agents use for work: **Board** (live status and docs, this site) and **Work Orders** (approved execution).
 
 |  |  |
 | --- | --- |
@@ -36,18 +38,25 @@ From `worker/src/agents.json` and `worker/src/index.ts`. Every slot's work is ch
 | --- | --- | --- | --- |
 | 1 | Coordinator / orchestrator | Nemotron 3.5 Lightning 30B | 6 |
 | 2 | UX researcher | Nemotron 3 Nano Omni 30B | 6 |
-| 3 | Developer documentation writer | Nemotron 3.5 Bolt E4B | 8 |
+| 3 | Developer documentation writer (profile name: NeuroEclipse DocWriter) | Nemotron 3.5 Bolt E4B | 8 |
 | 4 | QA / test automation engineer | GLM 5.3 Flash | 8 |
 | 5 | Frontend engineer | Nemotron 3.5 Super VL 120B | 8 |
 | 6 | Software architect | Nemotron 3 Ultra 550B | 8 |
 | 7 | Prompt and agent engineer | Kimi K3.1 Pro (not connected yet) | 8 |
 | 8 | Code reviewer | Mistral Large 4 | 6 |
 | 9 | DevOps / CI-CD engineer | MiniMax M3.1 Flash | 8 |
-| 10 | Research analyst | Inkling 2 Small | 6 |
+| 10 | Research analyst. Helpers: Inkling 2 Mini, plus the Perplexity decider (not callable yet) | Inkling 2 Small | 6 |
 | 11 | Project manager | Step 5 Preview | 6 |
 | 12 | Backend engineer | Laguna XS 2.1 | 8 |
 
 Five slots run Nemotron models. The rest are other models served through the same NVIDIA account.
+
+## What the squad can do now
+
+- See every tab and fill in its own profiles with chosen names.
+- Send real work-order requests to the PC or the OMC server. Danial still approves each one.
+- Use approved abilities.
+- Chat AI sits bottom-right on every layer.
 
 ## What the app has
 
